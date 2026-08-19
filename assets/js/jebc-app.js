@@ -10,12 +10,11 @@
   var CONFIG = {
     ORDER_EMAIL: "ventas@jebcpharma.com",
     DIRECT_SEND: true,
-    WHATSAPP_NUMBER: "", // Agregue el número corporativo ej "584144415858" para habilitar WhatsApp directo
+    WHATSAPP_NUMBER: "584144415858",
     SITE_URL: "https://jebcpharma.com/"
   };
 
   /* ================= COMPLETE PHARMACEUTICAL CATALOG ================= */
-  var IMG_PREFIX = "https://jebcpharma.com/wp-content/uploads/";
   var PRODUCTS = [
     {
       id: "acido-folico-5mg-tableta",
@@ -28,7 +27,7 @@
       route: "Oral",
       storage: "Almacenar a menos de 30 °C en lugar seco",
       desc: "Ácido Fólico Tabletas de 5 mg indicado en la prevención y tratamiento de estados carenciales de folatos y suplementación preconcepcional.",
-      img: IMG_PREFIX + "2025/10/Acido-Folico-5mg-Tableta-01.jpg"
+      img: "wp-content/uploads/2025/10/Acido-Folico-5mg-Tableta-01.jpg"
     },
     {
       id: "albumina-humana-100-ml",
@@ -41,7 +40,7 @@
       route: "Intravenoso (I.V.)",
       storage: "Conservar entre 2 °C y 8 °C (Cadena de frío)",
       desc: "Alburel™ Albúmina Humana Solución BP 100 ml al 20% para infusión intravenosa. Expansor plasmático para choque hipovolémico, hipoalbuminemia y procedimientos quirúrgicos.",
-      img: IMG_PREFIX + "2025/10/Albumina-Humana-100-ml-01.jpg"
+      img: "wp-content/uploads/2025/10/Albumina-Humana-100-ml-01.jpg"
     },
     {
       id: "albumina-humana-50-ml",
@@ -54,7 +53,7 @@
       route: "Intravenoso (I.V.)",
       storage: "Conservar entre 2 °C y 8 °C (Cadena de frío)",
       desc: "Alburel™ Albúmina Humana Solución BP 50 ml al 20% para uso I.V. Derivado plasmático de alta pureza con estrictos controles de bioseguridad viral.",
-      img: IMG_PREFIX + "2025/10/Albumina-Humana-50-ml-01.jpg"
+      img: "wp-content/uploads/2025/10/Albumina-Humana-50-ml-01.jpg"
     },
     {
       id: "clindamicina",
@@ -67,7 +66,7 @@
       route: "Intramuscular (I.M.) / Intravenoso (I.V.)",
       storage: "Conservar a temperatura ambiente inferior a 30 °C",
       desc: "Clindamicina inyectable 600 mg / 4 ml. Antibiótico lincosamida de amplio espectro contra bacterias anaerobias y cocos grampositivos susceptibles.",
-      img: IMG_PREFIX + "2025/10/Clindamicina-01.jpg"
+      img: "wp-content/uploads/2025/10/Clindamicina-01.jpg"
     },
     {
       id: "immonurel-inmunoglobulina-100ml",
@@ -80,7 +79,7 @@
       route: "Infusión Intravenosa (I.V.)",
       storage: "Refrigeración entre 2 °C y 8 °C · Proteger de la luz",
       desc: "IMMUNOREL® Inmunoglobulina Normal Humana de administración I.V. Terapia de reemplazo en inmunodeficiencias y modulador inmune en patologías autoinmunes complejas.",
-      img: IMG_PREFIX + "2025/10/IMMONUREL-INMUNOGLOBULINA-100ml-01.jpg"
+      img: "wp-content/uploads/2025/10/IMMONUREL-INMUNOGLOBULINA-100ml-01.jpg"
     },
     {
       id: "leboclav-amoxicilina-acido-clavulanico-600mg-42-9mg-5ml-suspension-oral",
@@ -93,7 +92,7 @@
       route: "Oral",
       storage: "Polvo < 25 °C · Reconstituido en refrigeración (2-8 °C) por 7 días",
       desc: "LEBOCLAV Amoxicilina 600 mg con Ácido Clavulánico 42.9 mg en suspensión oral pediátrica de alta concentración para infecciones respiratorias resistentes.",
-      img: IMG_PREFIX + "2025/12/LEBOCLAV-600mg-01.jpg"
+      img: "wp-content/uploads/2025/12/LEBOCLAV-600mg-01.jpg"
     },
     {
       id: "lebofavir-tabletas-200mg",
@@ -106,7 +105,7 @@
       route: "Oral",
       storage: "Almacenar a menos de 30 °C en lugar seco",
       desc: "LEBOFAVIR Favipiravir 200 mg tabletas. Antiviral inhibidor selectivo de la ARN polimerasa dependiente de ARN viral para protocolos clínicos especializados.",
-      img: IMG_PREFIX + "2025/10/LEBOFAVIR-Tabletas-200mg-01.jpg"
+      img: "wp-content/uploads/2025/10/LEBOFAVIR-Tabletas-200mg-01.jpg"
     },
     {
       id: "lebofen-acetaminofen-jarabe-180mg-5ml",
@@ -119,7 +118,7 @@
       route: "Oral",
       storage: "Conservar a temperatura ambiente no mayor a 30 °C",
       desc: "LEBOFEN Acetaminofén jarabe 180 mg / 5 ml. Antipirético y analgésico de primera línea en pediatría y medicina general.",
-      img: IMG_PREFIX + "2025/12/LEBOFEN-Acetaminofen-Jarabe-180mg-5ml-01.jpg"
+      img: "wp-content/uploads/2025/12/LEBOFEN-Acetaminofen-Jarabe-180mg-5ml-01.jpg"
     },
     {
       id: "lebofeno-ibuprofeno-jarabe-100mg-5ml",
@@ -132,7 +131,7 @@
       route: "Oral",
       storage: "Proteger de la luz directa y calor excesivo (< 30 °C)",
       desc: "LEBOFENO Ibuprofeno 100 mg / 5 ml jarabe. Antiinflamatorio no esteroideo (AINE), analgésico y antipirético de rápida acción en suspensión homogénea.",
-      img: IMG_PREFIX + "2025/12/LEBOFENO-Ibuprofeno-Jarabe-100mg-5ml-01.jpg"
+      img: "wp-content/uploads/2025/12/LEBOFENO-Ibuprofeno-Jarabe-100mg-5ml-01.jpg"
     },
     {
       id: "leboflox-levofloxacina-100ml",
@@ -145,7 +144,7 @@
       route: "Infusión Intravenosa (I.V.)",
       storage: "Conservar a menos de 25 °C · Proteger de la luz",
       desc: "LEBOFLOX Levofloxacina 500 mg en 100 ml solución inyectable lista para infusión. Fluoroquinolona de amplio espectro para infecciones nosocomiales y comunitarias severas.",
-      img: IMG_PREFIX + "2025/10/LEBOFLOX-LEVOFLOXACINA-100ml-01.jpg"
+      img: "wp-content/uploads/2025/10/LEBOFLOX-LEVOFLOXACINA-100ml-01.jpg"
     },
     {
       id: "lebogut-sutura-cromico-3-0",
@@ -158,7 +157,7 @@
       route: "Quirúrgico",
       storage: "Almacenar en lugar seco a temperatura ambiente",
       desc: "LEBOGUT Sutura quirúrgica de origen natural absorbible tratada con sales de cromo para una absorción retardada y cierre tisular seguro en cirugía general y ginecología.",
-      img: IMG_PREFIX + "2025/10/LEBOGUT-Sutura-Cromico-3.0-01.jpg"
+      img: "wp-content/uploads/2025/10/LEBOGUT-Sutura-Cromico-3.0-01.jpg"
     },
     {
       id: "lebolene-sutura-polipropileno-2-0",
@@ -171,7 +170,7 @@
       route: "Quirúrgico",
       storage: "Mantener en su empaque original esterilizado",
       desc: "LEBOLENE Sutura no absorbible sintética de polipropileno monofilamento. Excelente resistencia a la tracción y mínimo paso tisular ideal para cirugía cardiovascular y plástica.",
-      img: IMG_PREFIX + "2025/10/LEBOLENE-Sutura-Polipropileno-2.0-01.jpg"
+      img: "wp-content/uploads/2025/10/LEBOLENE-Sutura-Polipropileno-2.0-01.jpg"
     },
     {
       id: "lebolon-sutura-nylon-1-0",
@@ -184,7 +183,7 @@
       route: "Quirúrgico",
       storage: "Temperatura ambiente en ambiente seco",
       desc: "LEBOLON Sutura de Nylon 1-0 no absorbible con alta fuerza tensil, paso suave y gran seguridad en el nudo.",
-      img: IMG_PREFIX + "2025/10/LEBOLON-Sutura-Nylon-1.0-01.jpg"
+      img: "wp-content/uploads/2025/10/LEBOLON-Sutura-Nylon-1.0-01.jpg"
     },
     {
       id: "lebolon-sutura-nylon-2-0",
@@ -197,7 +196,7 @@
       route: "Quirúrgico",
       storage: "Conservar en empaque original estéril",
       desc: "LEBOLON Nylon 2-0 monofilamento quirúrgico de superficie lisa y mínima reactividad tisular para suturas cutáneas y planos de contención.",
-      img: IMG_PREFIX + "2025/10/LEBOLON-Sutura-Nylon-2.0-01.jpg"
+      img: "wp-content/uploads/2025/10/LEBOLON-Sutura-Nylon-2.0-01.jpg"
     },
     {
       id: "lebolon-sutura-nylon-3-0",
@@ -210,7 +209,7 @@
       route: "Quirúrgico",
       storage: "Almacenar a temperatura ambiente",
       desc: "LEBOLON Nylon 3-0 monofilamento estéril de precisión para cirugías generales, emergencias y cierre dérmico estético.",
-      img: IMG_PREFIX + "2025/10/LEBOLON-Sutura-Nylon-3.0-01.jpg"
+      img: "wp-content/uploads/2025/10/LEBOLON-Sutura-Nylon-3.0-01.jpg"
     },
     {
       id: "lebopenem-10-viales-1g",
@@ -223,7 +222,7 @@
       route: "Intravenoso (I.V.)",
       storage: "Conservar a menos de 30 °C · Proteger de la humedad",
       desc: "LEBOPENEM Meropenem 1 g. Antibiótico carbapenémico de amplio espectro para infecciones hospitalarias graves, sepsis, neumonías y peritonitis complicadas.",
-      img: IMG_PREFIX + "2025/10/LEBOPENEM-10-Viales-1g-01.jpg"
+      img: "wp-content/uploads/2025/10/LEBOPENEM-10-Viales-1g-01.jpg"
     },
     {
       id: "lebopot-diclofenac-potasico-suspension-oral-1-8mg-ml",
@@ -236,7 +235,7 @@
       route: "Oral",
       storage: "Conservar a menos de 30 °C",
       desc: "LEBOPOT Diclofenac Potásico 1.8 mg/ml en suspensión oral. Rápido alivio del dolor inflamatorio, estados febriles y procesos postquirúrgicos agudos.",
-      img: IMG_PREFIX + "2025/12/LEBOPOT-Diclofenac-Potasico-Suspension-Oral-1.8mg-ml-01.jpg"
+      img: "wp-content/uploads/2025/12/LEBOPOT-Diclofenac-Potasico-Suspension-Oral-1.8mg-ml-01.jpg"
     },
     {
       id: "leboprazol-omeprazol-40-mg",
@@ -249,7 +248,7 @@
       route: "Intravenoso (I.V.)",
       storage: "Conservar por debajo de 25 °C protegido de la luz",
       desc: "LEBOPRAZOL Omeprazol 40 mg en viales liofilizados para infusión intravenosa. Inhibidor de la bomba de protones para hemorragias digestivas altas y profilaxis de úlcera de estrés en UCI.",
-      img: IMG_PREFIX + "2025/10/LEBOPRAZOL-Omeprazol-40-mg-01.jpg"
+      img: "wp-content/uploads/2025/10/LEBOPRAZOL-Omeprazol-40-mg-01.jpg"
     },
     {
       id: "leborizina-cetirizina-jarabe-5mg-5ml",
@@ -262,7 +261,7 @@
       route: "Oral",
       storage: "Conservar a temperatura ambiente menor a 30 °C",
       desc: "LEBORIZINA Cetirizina jarabe 5 mg / 5 ml. Antihistamínico de segunda generación para rinitis alérgica, urticaria y conjuntivitis alérgica.",
-      img: IMG_PREFIX + "2025/12/LEBORIZINA-Cetirizina-Jarabe-5mg-5ml-01.jpg"
+      img: "wp-content/uploads/2025/12/LEBORIZINA-Cetirizina-Jarabe-5mg-5ml-01.jpg"
     },
     {
       id: "lebosynth-sutura-poliglactina-vicryl-2-0",
@@ -275,7 +274,7 @@
       route: "Quirúrgico",
       storage: "Mantener en empaque cerrado y protegido de la humedad",
       desc: "LEBOSYNTH Sutura sintética absorbible trenzada y recubierta de Poliglactina 910. Absorción predecible por hidrólisis con excelente maleabilidad y fijación de nudos.",
-      img: IMG_PREFIX + "2025/10/LEBOSYNTH-Sutura-Poliglactina-Vicryl-2.0-01.jpg"
+      img: "wp-content/uploads/2025/10/LEBOSYNTH-Sutura-Poliglactina-Vicryl-2.0-01.jpg"
     },
     {
       id: "lebotadina-desloratadina-jarabe-0-5mg-m",
@@ -288,7 +287,7 @@
       route: "Oral",
       storage: "Almacenar a menos de 30 °C en lugar fresco",
       desc: "LEBOTADINA Desloratadina 0.5 mg/ml. Antihistamínico no sedante de acción prolongada 24 horas para síntomas alérgicos en adultos y niños.",
-      img: IMG_PREFIX + "2025/12/LEBOTADINA-Desloratadina-Jarabe-0.5mg-ml-01.jpg"
+      img: "wp-content/uploads/2025/12/LEBOTADINA-Desloratadina-Jarabe-0.5mg-ml-01.jpg"
     },
     {
       id: "leboxilo-cefadroxilo-suspension-oral-250mg-5ml",
@@ -301,7 +300,7 @@
       route: "Oral",
       storage: "Polvo < 25 °C · Suspensión reconstituida refrigerada por 14 días",
       desc: "LEBOXILO Cefadroxilo 250 mg / 5 ml. Cefalosporina de primera generación para infecciones del tracto respiratorio, piel y tejidos blandos.",
-      img: IMG_PREFIX + "2025/12/LEBOXILO-Cefadroxilo-Suspension-Oral-250mg-5ml-01.jpg"
+      img: "wp-content/uploads/2025/12/LEBOXILO-Cefadroxilo-Suspension-Oral-250mg-5ml-01.jpg"
     },
     {
       id: "leboxime-cefixime-suspension-oral-100mg-5ml",
@@ -314,7 +313,7 @@
       route: "Oral",
       storage: "Polvo a < 25 °C · Reconstituido a temperatura ambiente o refrigerado",
       desc: "LEBOXIME Cefixima 100 mg / 5 ml en suspensión oral. Cefalosporina de tercera generación de alta biodisponibilidad para otitis media, faringitis y vías urinarias.",
-      img: IMG_PREFIX + "2025/12/LEBOXIME-Cefixime-Suspension-Oral-100mg-5ml-01.jpg"
+      img: "wp-content/uploads/2025/12/LEBOXIME-Cefixime-Suspension-Oral-100mg-5ml-01.jpg"
     },
     {
       id: "leboxina-bromexina-jarabe-8mg-5ml",
@@ -327,7 +326,7 @@
       route: "Oral",
       storage: "Conservar a temperatura ambiente inferior a 30 °C",
       desc: "LEBOXINA Bromhexina 8 mg / 5 ml jarabe mucolítico. Facilita la expectoración y fluidez de secreciones bronquiales en afecciones respiratorias agudas y crónicas.",
-      img: IMG_PREFIX + "2025/12/LEBOXINA-Bromexina-Jarabe-8mg-5ml-01.jpg"
+      img: "wp-content/uploads/2025/12/LEBOXINA-Bromexina-Jarabe-8mg-5ml-01.jpg"
     },
     {
       id: "leboxol-ambroxol-jarabe-30mg-5ml",
@@ -340,7 +339,7 @@
       route: "Oral",
       storage: "Conservar por debajo de 30 °C en lugar seco",
       desc: "LEBOXOL Ambroxol 30 mg / 5 ml. Mucolítico y surfactante respiratorio que promueve la eliminación del moco bronquial y descongestión respiratoria.",
-      img: IMG_PREFIX + "2025/12/LEBOXOL-Ambroxol-Jarabe-30mg-5ml-01.jpg"
+      img: "wp-content/uploads/2025/12/LEBOXOL-Ambroxol-Jarabe-30mg-5ml-01.jpg"
     },
     {
       id: "leboxona-ceftriaxona-sodica-1g",
@@ -353,7 +352,7 @@
       route: "Intramuscular (I.M.) / Intravenoso (I.V.)",
       storage: "Conservar por debajo de 25 °C en lugar seco y protegido de la luz",
       desc: "LEBOXONA Ceftriaxona Sódica 1 g estéril para reconstituir. Cefalosporina de tercera generación de amplia utilización hospitalaria e institucional.",
-      img: IMG_PREFIX + "2025/10/LEBOXONA-Ceftriaxona-Sodica-1g-01.jpg"
+      img: "wp-content/uploads/2025/10/LEBOXONA-Ceftriaxona-Sodica-1g-01.jpg"
     },
     {
       id: "metilergometrina-inyeccion-0-2mg",
@@ -366,7 +365,7 @@
       route: "Intramuscular (I.M.) / I.V. Lento",
       storage: "Refrigeración entre 2 °C y 8 °C · Proteger de la luz",
       desc: "Metilergometrina 0.2 mg / ml ampolla inyectable. Uterotónico oxitócico para el manejo activo del tercer período del parto y control de hemorragias posparto.",
-      img: IMG_PREFIX + "2025/10/Metilergometrina-Inyeccion-0.2mg-01.jpg"
+      img: "wp-content/uploads/2025/10/Metilergometrina-Inyeccion-0.2mg-01.jpg"
     },
     {
       id: "paracetamol-infusion-100ml",
@@ -379,7 +378,7 @@
       route: "Infusión Intravenosa (I.V.)",
       storage: "Conservar por debajo de 30 °C · No refrigerar ni congelar",
       desc: "PARACETAMOL 1000 mg / 100 ml solución para infusión intravenosa no pirogénica. Analgésico y antipirético hospitalario de acción rápida en postoperatorio y dolor moderado a severo.",
-      img: IMG_PREFIX + "2025/10/PARACETAMOL-Infusion-100ml-01.jpg"
+      img: "wp-content/uploads/2025/10/PARACETAMOL-Infusion-100ml-01.jpg"
     },
     {
       id: "propofil-infusion-inyectable-20ml",
@@ -392,7 +391,7 @@
       route: "Intravenoso (I.V.)",
       storage: "Conservar entre 2 °C y 25 °C · No congelar",
       desc: "PROPOFOL Lipuro 1% (200 mg / 20 ml) emulsión estéril de acción ultracorta para inducción y mantenimiento de la anestesia general y sedación en cuidados intensivos.",
-      img: IMG_PREFIX + "2025/10/PROPOFIL-Infusion-INyectable-20ml-01.jpg"
+      img: "wp-content/uploads/2025/10/PROPOFIL-Infusion-INyectable-20ml-01.jpg"
     },
     {
       id: "rocuronio-bromuro",
@@ -405,7 +404,7 @@
       route: "Intravenoso (I.V.)",
       storage: "Conservar entre 2 °C y 8 °C (Cadena de frío)",
       desc: "BROMURONIO Bromuro de Rocuronio 50 mg / 5 ml. Relajante neuromuscular no despolarizante de inicio rápido para intubación traqueal y procedimientos quirúrgicos.",
-      img: IMG_PREFIX + "2025/10/Bromuronio-Rocuronio-Bromuro-50mg-5-mL-01.jpg"
+      img: "wp-content/uploads/2025/10/Bromuronio-Rocuronio-Bromuro-50mg-5-mL-01.jpg"
     },
     {
       id: "sulfato-ferroso-tabletas-20mg",
@@ -418,7 +417,7 @@
       route: "Oral",
       storage: "Almacenar en lugar fresco y seco por debajo de 30 °C",
       desc: "Sulfato Ferroso 200 mg tabletas. Antianémico esencial para profilaxis y tratamiento de anemia por deficiencia de hierro en adultos y gestantes.",
-      img: IMG_PREFIX + "2025/10/Sulfato-Ferroso-Tabletas-20mg-01.jpg"
+      img: "wp-content/uploads/2025/10/Sulfato-Ferroso-Tabletas-20mg-01.jpg"
     }
   ];
 
@@ -448,6 +447,13 @@
     set: function(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} }
   };
 
+  function getImgUrl(p) {
+    if (!p || !p.img) return "";
+    if (p.img.startsWith("http://") || p.img.startsWith("https://")) return p.img;
+    var base = window.JEBC_BASE || "";
+    return base + p.img;
+  }
+
   function getProductById(id) {
     for (var i = 0; i < PRODUCTS.length; i++) {
       if (PRODUCTS[i].id === id || PRODUCTS[i].slug === id) return PRODUCTS[i];
@@ -468,7 +474,7 @@
   }
 
   /* ================= STATE ================= */
-  var cart = store.get("jebc_cart") || {}; // {productId: qty}
+  var cart = store.get("jebc_cart") || {};
   var activeCat = "Todos";
   var searchTerm = "";
   var lastOrder = null;
@@ -565,8 +571,9 @@
     for (var i = 0; i < ids.length; i++) {
       var p = getProductById(ids[i]);
       if (!p) continue;
-      var thumb = p.img
-        ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.outerHTML=\'<svg class=&quot;ph&quot;><use href=&quot;#' + phFor(p) + '&quot;/></svg>\'">'
+      var imgSrc = getImgUrl(p);
+      var thumb = imgSrc
+        ? '<img src="' + esc(imgSrc) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.outerHTML=\'<svg class=&quot;ph&quot;><use href=&quot;#' + phFor(p) + '&quot;/></svg>\'">'
         : '<svg class="ph" aria-hidden="true"><use href="#' + phFor(p) + '"/></svg>';
 
       html += '<div class="cd-item" data-id="' + esc(p.id) + '">'
@@ -818,16 +825,13 @@
           gsap.registerPlugin(ScrollTrigger);
         }
 
-        // Animate Header
         gsap.from(".header", { y: -20, opacity: 0, duration: 0.8, ease: "power3.out" });
 
-        // Animate Hero Elements
         var heroTitle = $(".hero h1, .page-hero h1");
         if (heroTitle) {
           gsap.from(heroTitle, { y: 30, opacity: 0, duration: 0.9, ease: "power3.out", delay: 0.1 });
         }
 
-        // Animate Product Cards on Scroll
         if (typeof ScrollTrigger !== "undefined") {
           $all(".pc, .cat-card, .step, .q-card, .mv-card").forEach(function(el) {
             gsap.from(el, {
@@ -848,7 +852,6 @@
       }
     }
 
-    // Fallback IntersectionObserver for .reveal elements
     var reveals = $all(".reveal");
     if (typeof IntersectionObserver !== "undefined") {
       var io = new IntersectionObserver(function(entries) {
@@ -932,7 +935,6 @@
         if (mnav2) mnav2.classList.remove("open");
       }
 
-      // Quantity buttons & Add to cart
       var addId = t.getAttribute("data-add");
       if (addId) {
         var card = t.closest(".pc, .sp-details, .single-prod-layout");
@@ -970,7 +972,6 @@
       }
     });
 
-    // Inputs inside drawer
     document.addEventListener("input", function(e) {
       var item = e.target.closest ? e.target.closest(".cd-item") : null;
       if (item && e.target.matches("input")) {
@@ -978,7 +979,6 @@
       }
     });
 
-    // Escape Key & Overlay Click
     document.addEventListener("keydown", function(e) {
       if (e.key === "Escape") {
         var checkout = $("#checkout"), drawer = $("#drawer"), mnav = $("#mNav");
@@ -997,7 +997,6 @@
       });
     }
 
-    // Header Scroll Indicator
     window.addEventListener("scroll", function() {
       var h = $("#header");
       if (h) h.classList.toggle("scrolled", (window.scrollY || 0) > 10);
@@ -1010,6 +1009,7 @@
     PRODUCTS: PRODUCTS,
     CATEGORIES: CATEGORIES,
     cart: cart,
+    getImgUrl: getImgUrl,
     addToCart: addToCart,
     setQty: setQty,
     clearCart: clearCart,
@@ -1031,7 +1031,6 @@
     }
   };
 
-  // Auto initialize on DOMContentLoaded
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", window.JEBC.init);
   } else {
