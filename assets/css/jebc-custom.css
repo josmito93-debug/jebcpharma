@@ -549,6 +549,24 @@ h1, h2, h3, h4, h5, h6 {
   gap: 18px;
 }
 
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 1080px) {
+  .related-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .pc {
   background: var(--paper);
   border: 1px solid var(--sky-soft);
