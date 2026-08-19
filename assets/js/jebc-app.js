@@ -825,34 +825,29 @@
           gsap.registerPlugin(ScrollTrigger);
         }
 
-        gsap.from(".header", { y: -20, opacity: 0, duration: 0.8, ease: "power3.out" });
-
         var heroTitle = $(".hero h1, .page-hero h1");
         if (heroTitle) {
-          gsap.from(heroTitle, { y: 30, opacity: 0, duration: 0.9, ease: "power3.out", delay: 0.1 });
+          gsap.from(heroTitle, { y: 24, opacity: 0, duration: 0.8, ease: "power2.out" });
         }
 
         if (typeof ScrollTrigger !== "undefined") {
-          $all(".pc, .cat-card, .step, .q-card, .mv-card").forEach(function(el) {
-            gsap.from(el, {
-              scrollTrigger: {
-                trigger: el,
-                start: "top 88%",
-                toggleActions: "play none none none"
-              },
-              y: 28,
-              opacity: 0,
-              duration: 0.7,
-              ease: "power2.out"
-            });
+          ScrollTrigger.batch(".step, .q-card, .mv-card, .cat-card, .card-bezel", {
+            onEnter: function(batch) {
+              gsap.fromTo(batch,
+                { y: 24, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: "power2.out", overwrite: true }
+              );
+            },
+            once: true,
+            start: "top 92%"
           });
         }
       } catch(err) {
-        console.warn("GSAP init notice:", err);
+        console.warn("GSAP notice:", err);
       }
     }
 
-    var reveals = $all(".reveal");
+    var reveals = $all(".js-reveal");
     if (typeof IntersectionObserver !== "undefined") {
       var io = new IntersectionObserver(function(entries) {
         entries.forEach(function(en) {
