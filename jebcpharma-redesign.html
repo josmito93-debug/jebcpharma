@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEBC Pharma — Distribución Farmacéutica de Alta Calidad</title>
+<meta name="description" content="Importación y distribución de medicamentos con los más altos estándares internacionales. Pedidos institucionales con despacho a todo el territorio nacional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --ice:#F6FAFF;        /* fondo blanco azulado */
+  --paper:#FFFFFF;
+  --frost:#EAF2FD;
+  --sky:#3B9BFF;         /* azul cielo de marca */
+  --sky-ink:#1A63C7;     /* azul legible para texto */
+  --sky-soft:#C7DEF8;    /* filo azul */
+  --sky-pale:#E7F1FE;
+  --blue:#0E6FE8;          /* azul primario de marca */
+  --blue-dark:#0A55C2;
+  --blue-deep:#083E92;
+  --night:#061A33;        /* azul noche (secciones oscuras) */
+  --night-2:#04101F;
+  --ink:#0D2138;
+  --muted:#5B7392;
+  --line:#D9E7F9;
+  --ok:#1F7A43;
+  --r-lg:22px; --r-md:16px; --r-sm:10px;
+  --sh-sm:0 2px 10px rgba(10,38,79,.06);
+  --sh-md:0 18px 44px rgba(10,38,79,.12);
+  --sh-blue:0 12px 30px rgba(14,111,232,.28);
+  --font-d:'Montserrat',sans-serif;
+  --font-b:'Inter',sans-serif;
+}
+
+/* ================= BASE ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-b);color:var(--ink);background:var(--ice);
+  line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden}
+::selection{background:var(--blue);color:#fff}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--font-d);line-height:1.14;letter-spacing:-.01em}
+:focus-visible{outline:2.5px solid var(--sky);outline-offset:2px;border-radius:4px}
+
+.wrap{max-width:1220px;margin:0 auto;padding:0 26px}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Texturas globales */
+.bg-light{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(820px 460px at 92% -4%, rgba(59,155,255,.14), transparent 62%),
+    radial-gradient(700px 480px at -6% 30%, rgba(14,111,232,.05), transparent 60%),
+    radial-gradient(640px 460px at 104% 82%, rgba(59,155,255,.10), transparent 62%);
+}
+.grain{
+  position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Kicker + regla de marca */
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-d);font-size:.7rem;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--sky-ink);
+}
+.kicker::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--blue),var(--sky));border-radius:2px}
+.rule{width:64px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--sky));margin-top:14px}
+
+.sec{padding:92px 0}
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(1.65rem,3vw,2.35rem);font-weight:800;margin-top:12px}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:.98rem}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head.center .kicker{justify-content:center}
+.sec-head.center .rule{margin-left:auto;margin-right:auto}
+
+/* Botones */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--font-d);font-weight:700;font-size:.86rem;letter-spacing:.02em;
+  border-radius:12px;padding:15px 26px;
+  transition:transform .22s ease, box-shadow .22s ease, background .22s ease, border-color .22s ease;
+}
+.btn-blue{color:#fff;background:linear-gradient(160deg,var(--blue) 0%,var(--blue-dark) 100%);box-shadow:var(--sh-blue), inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-blue:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(14,111,232,.36), inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-blue:active{transform:translateY(0)}
+.btn-ice{color:var(--ink);background:var(--paper);border:1.5px solid var(--sky-soft);box-shadow:var(--sh-sm)}
+.btn-ice:hover{transform:translateY(-2px);border-color:var(--sky);box-shadow:var(--sh-md)}
+.btn-night{color:#E6F2FF;background:transparent;border:1.5px solid rgba(59,155,255,.55)}
+.btn-night:hover{background:rgba(59,155,255,.12);border-color:var(--sky)}
+.btn-white{color:var(--blue-deep);background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.25), inset 0 1px 0 #fff}
+.btn-white:hover{transform:translateY(-2px)}
+.btn[disabled]{opacity:.6;cursor:default;transform:none!important}
+
+/* ================= ANNOUNCEMENT + HEADER ================= */
+.announce{
+  background:linear-gradient(90deg,var(--night-2),var(--night) 55%,#0C3567);
+  color:#CBE1FD;font-size:.74rem;letter-spacing:.04em;
+}
+.announce .wrap{display:flex;align-items:center;justify-content:center;gap:26px;padding:9px 26px;flex-wrap:wrap}
+.announce b{color:var(--sky);font-weight:600}
+.announce span{display:inline-flex;align-items:center;gap:7px}
+.announce .ic{width:14px;height:14px;color:var(--sky)}
+
+.header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(246,250,255,.82);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease, box-shadow .3s ease;
+}
+.header.scrolled{border-color:var(--line);box-shadow:0 10px 34px rgba(10,38,79,.08)}
+.header-in{display:flex;align-items:center;gap:28px;padding:15px 0}
+.brand{display:flex;align-items:center;flex:none}
+.brand img{height:44px;width:auto}
+.brand-txt{display:none;align-items:center;gap:10px}
+.brand-txt .seal{width:38px;height:38px}
+.brand-name{font-family:var(--font-d);font-weight:800;font-size:1.2rem;letter-spacing:.02em;color:var(--blue);line-height:1}
+.brand-name small{display:block;font-size:.6rem;font-weight:700;letter-spacing:.34em;color:var(--sky-ink)}
+.nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.nav a{
+  font-size:.87rem;font-weight:600;color:#33507A;padding:10px 15px;border-radius:10px;
+  transition:color .2s ease,background .2s ease;
+}
+.nav a:hover{color:var(--blue);background:var(--sky-pale)}
+.header-cta{display:flex;align-items:center;gap:12px;margin-left:6px}
+.cart-btn{
+  position:relative;display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-d);font-weight:700;font-size:.82rem;
+  padding:12px 18px;border-radius:12px;color:var(--ink);
+  background:var(--paper);border:1.5px solid var(--sky-soft);box-shadow:var(--sh-sm);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.cart-btn:hover{transform:translateY(-2px);border-color:var(--sky);box-shadow:var(--sh-md)}
+.cart-count{
+  min-width:21px;height:21px;padding:0 6px;border-radius:999px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--blue),var(--blue-dark));color:#fff;
+  font-size:.68rem;font-weight:800;box-shadow:0 6px 14px rgba(14,111,232,.35);
+}
+.cart-count.pop{animation:pop .45s ease}
+@keyframes pop{40%{transform:scale(1.4)}}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--sky-soft);background:var(--paper);place-items:center;color:var(--ink)}
+.m-nav{display:none;border-top:1px solid var(--line);background:rgba(246,250,255,.97);backdrop-filter:blur(10px)}
+.m-nav.open{display:block}
+.m-nav a{display:block;padding:14px 26px;font-weight:600;font-size:.95rem;border-bottom:1px solid var(--line)}
+.m-nav a:active{background:var(--sky-pale)}
+
+/* ================= HERO ================= */
+.hero{position:relative;padding:78px 0 56px;overflow:hidden}
+.hero::before{ /* retícula de puntos dorados */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(59,155,255,.28) 1px, transparent 1.4px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(760px 560px at 78% 40%, #000, transparent 72%);
+  -webkit-mask-image:radial-gradient(760px 560px at 78% 40%, #000, transparent 72%);
+}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;position:relative}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;
+  font-family:var(--font-d);font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--sky-ink);background:rgba(255,255,255,.75);border:1px solid var(--sky-soft);
+  border-radius:999px;padding:9px 18px;backdrop-filter:blur(8px);box-shadow:var(--sh-sm);
+}
+.hero-eyebrow .ic{width:15px;height:15px;color:var(--blue)}
+.hero h1{font-size:clamp(2.35rem,4.6vw,3.7rem);font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--blue) 10%,var(--blue-dark) 45%,var(--sky) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{font-size:1.05rem;color:#47617F;max-width:46ch;margin-bottom:30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+.hero-marks{display:flex;flex-wrap:wrap;gap:22px}
+.mark{display:flex;align-items:center;gap:11px;font-size:.8rem;font-weight:600;color:#33507A}
+.mark .m-ic{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--blue);flex:none;
+  background:linear-gradient(150deg,#fff,var(--sky-pale));
+  border:1px solid var(--sky-soft);box-shadow:var(--sh-sm);
+}
+.mark .m-ic .ic{width:19px;height:19px}
+.mark small{display:block;font-weight:500;color:var(--muted);font-size:.7rem}
+
+/* Composición visual */
+.hero-visual{position:relative;min-height:520px}
+.hv-glow{
+  position:absolute;inset:6% -4% 0 0;border-radius:40px;
+  background:radial-gradient(420px 320px at 62% 40%, rgba(59,155,255,.22), transparent 70%);
+  filter:blur(4px);
+}
+.hv-panel{
+  position:absolute;left:6%;top:6%;right:14%;bottom:20%;
+  background:rgba(255,255,255,.66);border:1px solid rgba(231,214,184,.9);
+  border-radius:28px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:var(--sh-md), inset 0 1px 0 #fff;overflow:hidden;
+}
+.hv-panel .hv-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 22px;border-bottom:1px solid var(--line);
+}
+.hv-panel .hv-head b{font-family:var(--font-d);font-size:.78rem;letter-spacing:.08em;color:var(--ink)}
+.hv-badge{
+  font-size:.62rem;font-weight:700;letter-spacing:.1em;color:var(--ok);
+  background:rgba(31,122,67,.1);border:1px solid rgba(31,122,67,.25);
+  padding:5px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;
+}
+.hv-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.hv-ecg{padding:20px 10px 6px}
+.hv-ecg svg{width:100%;height:110px;overflow:visible}
+.ecg-base{stroke:rgba(59,155,255,.3);stroke-width:1.5;fill:none}
+.ecg-line{
+  stroke:url(#ecgGrad);stroke-width:2.6;fill:none;
+  filter:drop-shadow(0 0 6px rgba(14,111,232,.45));
+  stroke-dasharray:920;stroke-dashoffset:920;
+  animation:ecg 4.2s linear infinite;
+}
+@keyframes ecg{0%{stroke-dashoffset:920}62%{stroke-dashoffset:0}100%{stroke-dashoffset:-920}}
+.hv-rows{padding:6px 22px 20px;display:grid;gap:9px}
+.hv-row{display:flex;align-items:center;justify-content:space-between;font-size:.74rem;color:var(--muted)}
+.hv-row b{color:var(--ink);font-weight:600}
+.hv-row .dotline{flex:1;margin:0 12px;border-bottom:1.5px dotted var(--sky-soft)}
+
+.hv-product{
+  position:absolute;right:0;top:34%;width:230px;border-radius:20px;padding:14px;
+  background:#fff;border:1px solid var(--sky-soft);
+  box-shadow:var(--sh-md);animation:float-a 7s ease-in-out infinite;
+}
+.hv-product .hp-img{height:130px;border-radius:14px;background:var(--sky-pale);display:grid;place-items:center;overflow:hidden;margin-bottom:12px}
+.hv-product .hp-img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.hv-product .hp-cat{font-size:.6rem;font-weight:700;letter-spacing:.12em;color:var(--sky-ink);text-transform:uppercase}
+.hv-product b{display:block;font-family:var(--font-d);font-size:.85rem;margin:3px 0 2px}
+.hv-product span{font-size:.7rem;color:var(--muted)}
+
+.hv-seal{
+  position:absolute;left:-2%;bottom:8%;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(150deg,var(--night),#114787);color:#D8E9FF;
+  border:1px solid rgba(59,155,255,.5);border-radius:18px;padding:13px 18px;
+  box-shadow:0 22px 46px rgba(4,18,40,.4);animation:float-b 8s ease-in-out infinite;
+}
+.hv-seal .seal{width:42px;height:42px;flex:none}
+.hv-seal b{display:block;font-family:var(--font-d);font-size:.74rem;letter-spacing:.1em}
+.hv-seal span{font-size:.64rem;color:rgba(216,233,255,.7)}
+@keyframes float-a{50%{transform:translateY(-12px)}}
+@keyframes float-b{50%{transform:translateY(-9px)}}
+
+/* Sello / medallón dorado (SVG usa currentColor) */
+.seal{color:var(--sky)}
+
+/* ================= STATS ================= */
+.stats{padding:10px 0 4px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{
+  display:flex;align-items:center;gap:14px;padding:20px 22px;
+  background:rgba(255,255,255,.85);border:1px solid var(--sky-soft);border-radius:var(--r-md);
+  box-shadow:var(--sh-sm);backdrop-filter:blur(6px);
+}
+.stat .m-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:var(--blue);flex:none;background:linear-gradient(150deg,#fff,var(--sky-pale));border:1px solid var(--sky-soft)}
+.stat b{display:block;font-family:var(--font-d);font-weight:800;font-size:1.02rem;line-height:1.2}
+.stat span{font-size:.74rem;color:var(--muted)}
+
+/* ================= CATEGORÍAS ================= */
+.cats .rail{
+  display:grid;grid-auto-flow:column;grid-auto-columns:180px;gap:13px;
+  overflow-x:auto;padding:6px 4px 18px;scrollbar-width:none;scroll-snap-type:x proximity;
+}
+.cats .rail::-webkit-scrollbar{display:none}
+.cat-card{
+  scroll-snap-align:start;text-align:left;
+  background:var(--paper);border:1px solid var(--sky-soft);border-radius:var(--r-md);
+  padding:18px 16px;transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.cat-card:hover{transform:translateY(-5px);box-shadow:var(--sh-md);border-color:var(--sky)}
+.cat-card .c-ic{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--blue);
+  background:linear-gradient(150deg,var(--sky-pale),#fff);border:1px solid var(--sky-soft);margin-bottom:12px;
+}
+.cat-card b{display:block;font-family:var(--font-d);font-size:.8rem;line-height:1.25}
+.cat-card span{font-size:.68rem;color:var(--muted)}
+
+/* ================= CATÁLOGO ================= */
+.catalog{background:linear-gradient(180deg,transparent,rgba(244,237,223,.6) 12% 88%,transparent)}
+.toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.searchbox{
+  flex:1;min-width:250px;display:flex;align-items:center;gap:11px;
+  background:#fff;border:1.5px solid var(--sky-soft);border-radius:14px;padding:13px 18px;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.searchbox:focus-within{border-color:var(--sky);box-shadow:0 0 0 4px rgba(59,155,255,.16)}
+.searchbox .ic{color:var(--sky-ink)}
+.searchbox input{flex:1;border:none;outline:none;background:none;font-size:.92rem}
+.searchbox input::placeholder{color:var(--muted)}
+.result-count{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.result-count b{color:var(--ink)}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 16px;scrollbar-width:none;margin-bottom:16px}
+.pills::-webkit-scrollbar{display:none}
+.pill{
+  white-space:nowrap;font-size:.78rem;font-weight:600;color:#47638A;
+  padding:9px 16px;border-radius:999px;background:#fff;border:1.5px solid var(--sky-soft);
+  transition:all .2s ease;
+}
+.pill:hover{border-color:var(--sky);color:var(--blue)}
+.pill.active{
+  color:#fff;background:linear-gradient(150deg,var(--blue),var(--blue-dark));
+  border-color:transparent;box-shadow:0 8px 20px rgba(14,111,232,.3);
+}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pc{
+  background:var(--paper);border:1px solid var(--sky-soft);border-radius:var(--r-md);
+  overflow:hidden;display:flex;flex-direction:column;position:relative;
+  transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.pc:hover{transform:translateY(-6px);box-shadow:var(--sh-md);border-color:var(--sky)}
+.pc-media{
+  position:relative;height:186px;display:grid;place-items:center;padding:16px;
+  background:linear-gradient(180deg,#fff 30%,var(--sky-pale) 130%);
+  border-bottom:1px solid var(--line);
+}
+.pc-media img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.pc-media .ph{width:74px;height:74px;color:var(--sky);opacity:.9}
+.pc-cat{
+  position:absolute;top:12px;left:12px;
+  font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky-ink);
+  background:rgba(255,255,255,.92);border:1px solid var(--sky-soft);
+  padding:5px 10px;border-radius:999px;backdrop-filter:blur(4px);
+}
+.pc-body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.pc-body h3{font-size:.94rem;font-weight:800;letter-spacing:.01em}
+.pc-gen{font-size:.8rem;color:#47617F;font-weight:500;margin-top:2px}
+.pc-pres{display:flex;align-items:center;gap:7px;font-size:.72rem;color:var(--muted);margin:9px 0 15px}
+.pc-pres .ic{width:14px;height:14px;color:var(--sky-ink)}
+.pc-foot{margin-top:auto;display:flex;align-items:center;gap:9px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--sky-soft);border-radius:11px;overflow:hidden;background:#fff}
+.qty button{width:32px;height:38px;display:grid;place-items:center;color:var(--sky-ink);font-weight:700;transition:background .15s ease}
+.qty button:hover{background:var(--sky-pale)}
+.qty input{width:38px;height:38px;border:none;outline:none;text-align:center;font-weight:700;font-size:.85rem;background:none;-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pc-add{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:41px;
+  border-radius:11px;color:#fff;font-family:var(--font-d);font-weight:700;font-size:.76rem;letter-spacing:.02em;
+  background:linear-gradient(160deg,var(--blue),var(--blue-dark));
+  box-shadow:0 8px 18px rgba(14,111,232,.24), inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.pc-add:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(14,111,232,.34), inset 0 1px 0 rgba(255,255,255,.22)}
+.pc-add:active{transform:scale(.97)}
+.pc-add .ic{width:16px;height:16px}
+.empty-cat{
+  grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--muted);
+  background:rgba(255,255,255,.6);border:1.5px dashed var(--sky-soft);border-radius:var(--r-md);
+}
+.empty-cat .ic{width:38px;height:38px;margin:0 auto 14px;color:var(--sky)}
+
+/* ================= PROCESO ================= */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+.step{
+  position:relative;background:var(--paper);border:1px solid var(--sky-soft);border-radius:var(--r-lg);
+  padding:30px 26px;box-shadow:var(--sh-sm);overflow:hidden;
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--sh-md)}
+.step .n{
+  font-family:var(--font-d);font-weight:800;font-size:3.2rem;line-height:1;
+  background:linear-gradient(160deg,var(--sky) 0%,var(--sky-soft) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.step h3{font-size:1.04rem;font-weight:800;margin:14px 0 8px}
+.step p{font-size:.85rem;color:var(--muted)}
+.step .s-ic{
+  position:absolute;top:24px;right:22px;width:46px;height:46px;border-radius:13px;
+  display:grid;place-items:center;color:var(--blue);
+  background:linear-gradient(150deg,var(--sky-pale),#fff);border:1px solid var(--sky-soft);
+}
+
+/* ================= CALIDAD (oscura) ================= */
+.quality{padding:0}
+.q-panel{
+  position:relative;border-radius:34px;overflow:hidden;color:#DFEDFF;
+  background:
+    radial-gradient(640px 340px at 86% 0%, rgba(14,111,232,.28), transparent 62%),
+    radial-gradient(520px 320px at 4% 100%, rgba(59,155,255,.22), transparent 62%),
+    linear-gradient(130deg,var(--night-2) 0%,var(--night) 52%,#10437F 100%);
+  box-shadow:0 38px 80px rgba(4,18,40,.4);
+  padding:64px 58px;
+}
+.q-panel::before{
+  content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;
+  background-image:radial-gradient(rgba(190,220,255,.5) 1px, transparent 1.4px);
+  background-size:24px 24px;
+  mask-image:radial-gradient(700px 480px at 60% 40%, #000, transparent 76%);
+  -webkit-mask-image:radial-gradient(700px 480px at 60% 40%, #000, transparent 76%);
+}
+.q-head{position:relative;display:flex;align-items:end;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-bottom:38px}
+.q-head .kicker{color:var(--sky)}
+.q-head h2{font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:800;margin-top:12px;color:#EFF6FF}
+.q-head p{color:rgba(223,237,255,.65);max-width:44ch;font-size:.92rem}
+.q-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.q-card{
+  background:rgba(255,255,255,.045);border:1px solid rgba(59,155,255,.32);border-radius:var(--r-md);
+  padding:24px 22px;backdrop-filter:blur(6px);
+  transition:transform .3s ease, border-color .3s ease, background .3s ease;
+}
+.q-card:hover{transform:translateY(-5px);border-color:var(--sky);background:rgba(255,255,255,.07)}
+.q-card .q-ic{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--sky);
+  background:rgba(59,155,255,.12);border:1px solid rgba(59,155,255,.35);margin-bottom:16px;
+  box-shadow:0 0 26px rgba(59,155,255,.18);
+}
+.q-card b{display:block;font-family:var(--font-d);font-size:.92rem;color:#EFF6FF;margin-bottom:6px}
+.q-card span{font-size:.78rem;color:rgba(223,237,255,.62)}
+
+/* ================= NOSOTROS ================= */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.about-copy p{color:#47617F;font-size:.96rem;margin-top:14px}
+.about-points{display:grid;gap:12px;margin-top:24px}
+.a-point{display:flex;gap:13px;align-items:flex-start}
+.a-point .ic{width:20px;height:20px;color:var(--blue);margin-top:2px}
+.a-point b{font-family:var(--font-d);font-size:.88rem}
+.a-point span{display:block;font-size:.82rem;color:var(--muted)}
+.about-panel{position:relative}
+.mv-card{
+  background:var(--paper);border:1px solid var(--sky-soft);border-radius:var(--r-lg);
+  padding:28px 28px 26px;box-shadow:var(--sh-md);position:relative;overflow:hidden;
+}
+.mv-card + .mv-card{margin-top:16px}
+.mv-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--blue),var(--sky))}
+.mv-card .kicker{margin-bottom:10px}
+.mv-card p{font-size:.88rem;color:#3C5878}
+.rif-plate{
+  margin-top:16px;display:flex;align-items:center;gap:14px;
+  background:linear-gradient(150deg,var(--night),#114787);color:#D3E6FF;
+  border:1px solid rgba(59,155,255,.5);border-radius:var(--r-md);padding:18px 22px;
+}
+.rif-plate .seal{width:40px;height:40px;flex:none}
+.rif-plate b{display:block;font-family:var(--font-d);font-size:.82rem;letter-spacing:.06em}
+.rif-plate span{font-size:.72rem;color:rgba(239,220,187,.65)}
+
+/* ================= CTA ================= */
+.cta-band{
+  position:relative;border-radius:30px;overflow:hidden;color:#fff;text-align:center;
+  background:
+    radial-gradient(520px 300px at 12% 0%, rgba(255,255,255,.14), transparent 60%),
+    linear-gradient(130deg,var(--blue-deep) 0%,var(--blue) 55%,#35B5FF 120%);
+  padding:64px 30px;box-shadow:0 30px 70px rgba(14,111,232,.35);
+}
+.cta-band::before{content:"";position:absolute;inset:0;border-radius:30px;padding:1.5px;
+  background:linear-gradient(120deg,rgba(255,255,255,.55),rgba(59,155,255,.9),rgba(255,255,255,.1));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;
+}
+.cta-band h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;margin-bottom:12px}
+.cta-band p{color:rgba(255,255,255,.85);max-width:52ch;margin:0 auto 28px;font-size:.95rem}
+
+/* ================= FOOTER ================= */
+footer{
+  position:relative;color:#BDD8F6;overflow:hidden;
+  background:
+    radial-gradient(680px 320px at 10% 0%, rgba(14,111,232,.18), transparent 60%),
+    linear-gradient(180deg,var(--night) 0%,var(--night-2) 100%);
+}
+footer::before{
+  content:"";position:absolute;inset:0;opacity:.08;pointer-events:none;
+  background-image:radial-gradient(rgba(190,220,255,.55) 1px, transparent 1.4px);background-size:26px 26px;
+}
+.foot-in{position:relative;display:grid;grid-template-columns:1.35fr 1fr 1fr 1.1fr;gap:34px;padding:64px 0 44px}
+.f-brand .brand-name{color:#E4F0FF}
+.f-brand .brand-name small{color:var(--sky)}
+.f-brand p{font-size:.84rem;color:rgba(189,216,246,.62);max-width:30ch;margin-top:14px}
+.f-col b{display:block;font-family:var(--font-d);font-size:.72rem;letter-spacing:.2em;color:var(--sky);margin-bottom:16px}
+.f-col a{display:block;font-size:.84rem;color:rgba(189,216,246,.68);padding:5px 0;transition:color .2s ease,transform .2s ease}
+.f-col a:hover{color:#fff;transform:translateX(3px)}
+.f-contact li{display:flex;gap:11px;align-items:flex-start;font-size:.84rem;color:rgba(189,216,246,.72);padding:6px 0;list-style:none}
+.f-contact .ic{width:17px;height:17px;color:var(--sky);margin-top:2px}
+.foot-bottom{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-top:1px solid rgba(59,155,255,.22);padding:20px 0 26px;font-size:.76rem;color:rgba(189,216,246,.5);
+}
+
+/* ================= DRAWER (pedido) ================= */
+.overlay{
+  position:fixed;inset:0;z-index:90;background:rgba(3,12,26,.5);
+  backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s ease;
+}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:95;width:min(430px,100%);
+  background:var(--ice);box-shadow:-30px 0 70px rgba(4,18,40,.3);
+  display:flex;flex-direction:column;
+  transform:translateX(105%);transition:transform .38s cubic-bezier(.2,.8,.25,1);
+}
+.drawer.open{transform:none}
+.d-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 24px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.6);
+}
+.d-head h3{font-size:1.02rem;font-weight:800;display:flex;align-items:center;gap:10px}
+.d-head h3 .ic{color:var(--blue)}
+.d-close{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;border:1.5px solid var(--sky-soft);background:#fff;transition:border-color .2s ease}
+.d-close:hover{border-color:var(--blue);color:var(--blue)}
+.d-body{flex:1;overflow-y:auto;padding:18px 24px}
+.d-empty{text-align:center;padding:70px 10px;color:var(--muted)}
+.d-empty .ic{width:44px;height:44px;margin:0 auto 16px;color:var(--sky)}
+.d-empty b{display:block;font-family:var(--font-d);color:var(--ink);margin-bottom:6px}
+.cd-item{
+  display:grid;grid-template-columns:62px 1fr auto;gap:13px;align-items:center;
+  background:#fff;border:1px solid var(--sky-soft);border-radius:var(--r-sm);
+  padding:12px;margin-bottom:11px;
+}
+.cd-thumb{width:62px;height:62px;border-radius:9px;background:var(--sky-pale);display:grid;place-items:center;overflow:hidden}
+.cd-thumb img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.cd-thumb .ph{width:34px;height:34px;color:var(--sky)}
+.cd-info b{display:block;font-family:var(--font-d);font-size:.8rem}
+.cd-info span{font-size:.7rem;color:var(--muted)}
+.cd-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.cd-side .qty{transform:scale(.88);transform-origin:right}
+.cd-remove{font-size:.68rem;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:5px;transition:color .2s ease}
+.cd-remove:hover{color:var(--blue)}
+.cd-remove .ic{width:13px;height:13px}
+.d-foot{border-top:1px solid var(--line);padding:20px 24px 24px;background:rgba(255,255,255,.7)}
+.d-sum{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.d-sum b{color:var(--ink)}
+.d-note{font-size:.68rem;color:var(--muted);margin:10px 0 16px;display:flex;gap:8px;align-items:flex-start}
+.d-note .ic{width:14px;height:14px;color:var(--sky-ink);margin-top:2px}
+.d-foot .btn{width:100%}
+.d-clear{width:100%;text-align:center;margin-top:12px;font-size:.76rem;font-weight:600;color:var(--muted);transition:color .2s ease}
+.d-clear:hover{color:var(--blue)}
+
+/* ================= MODAL CHECKOUT ================= */
+.modal{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;
+  opacity:0;pointer-events:none;transition:opacity .3s ease;
+}
+.modal.show{opacity:1;pointer-events:auto}
+.modal-card{
+  width:min(880px,100%);max-height:92vh;overflow-y:auto;
+  background:var(--ice);border:1px solid var(--sky-soft);border-radius:26px;
+  box-shadow:0 50px 110px rgba(4,18,40,.45);
+  transform:translateY(22px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.25,1);
+}
+.modal.show .modal-card{transform:none}
+.mc-head{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:24px 30px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:rgba(246,250,255,.95);backdrop-filter:blur(8px);border-radius:26px 26px 0 0;z-index:2;
+}
+.mc-head h3{font-size:1.1rem;font-weight:800}
+.mc-head p{font-size:.76rem;color:var(--muted)}
+.mc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:0}
+.mc-form{padding:26px 30px 30px}
+.field{margin-bottom:15px}
+.field label{display:block;font-family:var(--font-d);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky-ink);margin-bottom:7px}
+.field label i{font-style:normal;color:var(--blue)}
+.field input,.field textarea{
+  width:100%;background:#fff;border:1.5px solid var(--sky-soft);border-radius:11px;
+  padding:12px 15px;font-size:.9rem;outline:none;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.field input:focus,.field textarea:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(59,155,255,.15)}
+.field input.err{border-color:var(--blue);box-shadow:0 0 0 4px rgba(14,111,232,.12)}
+.field textarea{resize:vertical;min-height:80px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.mc-side{
+  border-left:1px solid var(--line);padding:26px 30px 30px;
+  background:rgba(244,237,223,.55);border-radius:0 0 26px 0;
+  display:flex;flex-direction:column;
+}
+.mc-side h4{font-family:var(--font-d);font-size:.72rem;font-weight:700;letter-spacing:.16em;color:var(--sky-ink);margin-bottom:14px}
+.mc-items{flex:1;overflow-y:auto;max-height:300px;display:grid;gap:8px;margin-bottom:16px}
+.mc-item{display:flex;justify-content:space-between;gap:12px;font-size:.8rem;background:#fff;border:1px solid var(--sky-soft);border-radius:9px;padding:10px 13px}
+.mc-item b{font-weight:700}
+.mc-item span{color:var(--muted);white-space:nowrap}
+.mc-totals{border-top:1.5px dashed var(--sky-soft);padding-top:14px;font-size:.82rem;color:var(--muted);display:grid;gap:5px;margin-bottom:18px}
+.mc-totals b{color:var(--ink)}
+.mc-totals .row{display:flex;justify-content:space-between}
+.mc-side .btn{width:100%}
+.mc-alt{margin-top:12px;text-align:center;font-size:.72rem;color:var(--muted)}
+
+/* Confirmación */
+.confirm{padding:46px 34px 44px;text-align:center;display:none}
+.confirm.show{display:block}
+.ok-badge{
+  width:86px;height:86px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(150deg,var(--blue),var(--blue-dark));
+  box-shadow:0 0 0 10px rgba(14,111,232,.1), 0 0 0 22px rgba(14,111,232,.05), 0 18px 40px rgba(14,111,232,.35);
+}
+.ok-badge .ic{width:40px;height:40px;stroke-width:2.6}
+.confirm h3{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+.order-no{
+  display:inline-block;font-family:var(--font-d);font-weight:800;letter-spacing:.08em;color:var(--blue-deep);
+  background:#fff;border:1.5px dashed var(--sky);border-radius:10px;padding:9px 18px;margin:8px 0 14px;
+}
+.confirm p{font-size:.88rem;color:var(--muted);max-width:52ch;margin:0 auto 24px}
+.confirm-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+/* ================= TOAST ================= */
+.toast-zone{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:110;display:grid;gap:9px;width:min(420px,92vw)}
+.toast{
+  display:flex;align-items:center;gap:12px;
+  background:var(--night);color:#E4F0FF;border:1px solid rgba(59,155,255,.5);
+  border-radius:14px;padding:13px 17px;font-size:.82rem;font-weight:500;
+  box-shadow:0 20px 46px rgba(4,18,40,.45);
+  animation:toast-in .35s cubic-bezier(.2,.8,.25,1);
+}
+.toast .ic{width:17px;height:17px;color:var(--sky)}
+.toast.out{animation:toast-out .3s ease forwards}
+@keyframes toast-in{from{opacity:0;transform:translateY(14px)}}
+@keyframes toast-out{to{opacity:0;transform:translateY(10px)}}
+
+/* ================= REVEAL ================= */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+
+/* ================= BANNER ANIMADO ================= */
+.promo{
+  position:relative;border-radius:34px;overflow:hidden;color:#EAF5FF;
+  background:
+    radial-gradient(560px 320px at 84% 8%, rgba(54,209,255,.22), transparent 62%),
+    radial-gradient(480px 300px at 6% 96%, rgba(14,111,232,.30), transparent 62%),
+    linear-gradient(125deg,#04101F 0%,#061A33 48%,#0B2E5C 100%);
+  box-shadow:0 38px 84px rgba(4,18,40,.45);
+  padding:60px 58px;
+}
+.promo::before{content:"";position:absolute;inset:0;border-radius:34px;padding:1.5px;
+  background:linear-gradient(120deg,rgba(54,209,255,.85),rgba(14,111,232,.35) 40%,rgba(54,209,255,.08) 70%,rgba(143,230,255,.6));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;}
+.promo::after{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+  background-image:radial-gradient(rgba(140,210,255,.55) 1px, transparent 1.4px);background-size:24px 24px;
+  mask-image:radial-gradient(640px 420px at 70% 40%, #000, transparent 76%);
+  -webkit-mask-image:radial-gradient(640px 420px at 70% 40%, #000, transparent 76%);}
+.promo-wave{position:absolute;left:0;right:0;bottom:6%;opacity:.4;pointer-events:none}
+.promo-wave svg{width:100%;height:90px;overflow:visible}
+.promo-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;z-index:2}
+.promo-copy .kicker{color:#8FE6FF}
+.promo-copy .kicker::before{background:linear-gradient(90deg,#36D1FF,var(--blue))}
+.promo-copy h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;color:#F2F9FF;margin-top:12px}
+.promo-copy p{color:rgba(214,236,255,.72);margin:14px 0 26px;font-size:.95rem;max-width:46ch}
+.promo-cta{display:flex;gap:13px;flex-wrap:wrap}
+.promo-chips{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px}
+.promo-chips span{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:600;color:rgba(214,236,255,.8)}
+.promo-chips .ic{width:15px;height:15px;color:#5FD8FF}
+.promo-art{position:relative;min-height:300px}
+.p-orb{position:absolute;left:50%;top:50%;width:230px;height:230px;transform:translate(-50%,-50%)}
+.p-ring{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg, transparent 0 68%, rgba(95,216,255,.95) 82%, transparent 94%);
+  -webkit-mask:radial-gradient(closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+  mask:radial-gradient(closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+  animation:p-spin 6.5s linear infinite;filter:drop-shadow(0 0 8px rgba(95,216,255,.7));}
+.p-ring.r2{inset:-26px;animation-duration:11s;animation-direction:reverse;opacity:.55}
+.p-halo{position:absolute;inset:-46px;border-radius:50%;
+  background:radial-gradient(circle, rgba(54,209,255,.28), transparent 62%);
+  animation:p-breathe 4.5s ease-in-out infinite;}
+@keyframes p-spin{to{transform:rotate(360deg)}}
+@keyframes p-breathe{50%{transform:scale(1.12);opacity:.75}}
+.p-shield{position:absolute;inset:0;display:grid;place-items:center}
+.p-shield svg{width:112px;height:126px;filter:drop-shadow(0 0 18px rgba(95,216,255,.55));animation:p-breathe 4.5s ease-in-out infinite}
+.cap{position:absolute;border-radius:999px;box-shadow:0 12px 28px rgba(4,18,40,.5), inset 0 2px 5px rgba(255,255,255,.55);z-index:3}
+.cap.c1{width:70px;height:27px;left:6%;top:14%;transform:rotate(-26deg);
+  background:linear-gradient(90deg,#36D1FF 0 50%, #F2FAFF 50% 100%);animation:float-a 6s ease-in-out infinite}
+.cap.c2{width:56px;height:22px;right:4%;top:26%;transform:rotate(22deg);
+  background:linear-gradient(90deg,#0E6FE8 0 50%, #CBE7FF 50% 100%);animation:float-b 7.5s ease-in-out infinite}
+.cap.c3{width:62px;height:24px;left:12%;bottom:10%;transform:rotate(14deg);
+  background:linear-gradient(90deg,#8FE6FF 0 50%, #FFFFFF 50% 100%);animation:float-a 8.5s ease-in-out infinite}
+.cap.pillr{width:34px;height:34px;border-radius:50%;right:12%;bottom:6%;
+  background:radial-gradient(circle at 34% 30%, #F2FAFF, #9CD6FF 58%, #3B9BFF);
+  animation:float-b 6.8s ease-in-out infinite}
+.bub{position:absolute;bottom:-8px;width:7px;height:7px;border-radius:50%;
+  background:rgba(140,210,255,.55);animation:p-rise 7s linear infinite;z-index:1}
+@keyframes p-rise{0%{transform:translateY(0);opacity:0}12%{opacity:.8}100%{transform:translateY(-340px);opacity:0}}
+@media (max-width:1080px){
+  .promo{padding:46px 34px}
+  .promo-grid{grid-template-columns:1fr;gap:30px}
+  .promo-art{min-height:250px}
+}
+@media (max-width:680px){
+  .promo{padding:40px 22px}
+  .promo-art{min-height:220px;transform:scale(.88)}
+  .cap.c3{display:none}
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1080px){
+  .nav{display:none}
+  .burger{display:grid}
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-visual{min-height:480px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:1fr}
+  .q-grid{grid-template-columns:1fr 1fr}
+  .q-panel{padding:46px 34px}
+  .about-grid{grid-template-columns:1fr;gap:34px}
+  .mc-grid{grid-template-columns:1fr}
+  .mc-side{border-left:none;border-top:1px solid var(--line);border-radius:0 0 26px 26px}
+  .foot-in{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  .sec{padding:64px 0}
+  .announce .wrap{gap:12px;font-size:.68rem}
+  .announce span:nth-child(3){display:none}
+  .brand img{height:36px}
+  .cart-btn span.lbl{display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:11px}
+  .pc-media{height:150px}
+  .pc-foot{flex-direction:column;align-items:stretch}
+  .qty{justify-content:space-between}
+  .hero{padding-top:52px}
+  .hero-visual{min-height:430px;transform:scale(.92);transform-origin:top center}
+  .hv-product{width:190px}
+  .stats-grid{grid-template-columns:1fr}
+  .q-grid{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr;padding-top:48px}
+  .cta-band{padding:48px 22px}
+}
+
+/* ================= MOVIMIENTO REDUCIDO ================= */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="bg-light" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Sprite SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ecgGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#36D1FF"/><stop offset=".55" stop-color="#0E6FE8"/><stop offset="1" stop-color="#36D1FF"/>
+    </linearGradient>
+    <symbol id="seal" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="24" cy="24" r="16.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".7"/>
+      <path d="M17.5 24.5 22 29l9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 31c2.4 1.2 3.4 2.8 3.8 5M39 31c-2.4 1.2-3.4 2.8-3.8 5M9 17c2.4-1.2 3.4-2.8 3.8-5M39 17c-2.4-1.2-3.4-2.8-3.8-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24">
+      <circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/>
+      <path d="M3 4h2l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h7.8a1.6 1.6 0 0 0 1.6-1.2L20.6 8H6"/>
+    </symbol>
+    <symbol id="ph-ampolla" viewBox="0 0 48 48">
+      <path d="M21 6h6M22.5 6v6.5c0 1.5.8 2.4 2 3.2M25.5 6v6.5c0 1.5-.8 2.4-2 3.2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M18 22c0-3.4 2.7-6.2 6-6.2s6 2.8 6 6.2v14a6 6 0 0 1-12 0Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+      <path d="M18 27h12" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+      <path d="M21 31.5h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>
+    </symbol>
+    <symbol id="ph-frasco" viewBox="0 0 48 48">
+      <rect x="18.5" y="5" width="11" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.8" fill="none"/>
+      <path d="M20 11.5v4.2c-3.2 1.4-5.5 4.6-5.5 8.3V38a5 5 0 0 0 5 5h9a5 5 0 0 0 5-5V24c0-3.7-2.3-6.9-5.5-8.3v-4.2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+      <rect x="18" y="24" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".75"/>
+      <path d="M21 29.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+    </symbol>
+    <symbol id="ph-caja" viewBox="0 0 48 48">
+      <path d="M6 16 24 7l18 9-18 9Z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+      <path d="M6 16v16l18 9V25M42 16v16l-18 9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+      <path d="M15 11.5 33 20.5" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+      <path d="M20 30.5c1.4.7 2.6 1.4 4 2.1M20 34.5c1.4.7 2.6 1.4 4 2.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>
+    </symbol>
+    <symbol id="ph-vial" viewBox="0 0 48 48">
+      <rect x="16" y="10" width="16" height="5" rx="1.6" stroke="currentColor" stroke-width="1.8" fill="none"/>
+      <path d="M18 15v22a6 6 0 0 0 6 6 6 6 0 0 0 6-6V15" stroke="currentColor" stroke-width="1.8" fill="none"/>
+      <path d="M18 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M18 26h12" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+      <path d="M21 31h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ ANUNCIO ============ -->
+<div class="announce">
+  <div class="wrap">
+    <span><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg> Despacho a todo el territorio nacional</span>
+    <span><b>RIF J-40187255-7</b></span>
+    <span><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg> Estándares internacionales de calidad</span>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="wrap header-in">
+    <a class="brand" href="#" aria-label="JEBC Pharma — Inicio">
+      <img src="https://jebcpharma.com/wp-content/uploads/2025/10/weblogo_jebcpharma_hor.png" alt="JEBC Pharma"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="brand-txt">
+        <svg class="seal" aria-hidden="true"><use href="#seal"/></svg>
+        <span class="brand-name">JEBC<small>PHARMA</small></span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#proceso">Cómo pedir</a>
+      <a href="#calidad">Calidad</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="header-cta">
+      <button class="cart-btn" id="cartOpen" aria-label="Abrir pedido">
+        <svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>
+        <span class="lbl">Mi pedido</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="m-nav" id="mNav" aria-label="Menú móvil">
+    <a href="#catalogo">Catálogo</a>
+    <a href="#proceso">Cómo pedir</a>
+    <a href="#calidad">Calidad</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="hero-eyebrow"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg> Distribuidora farmacéutica</span>
+      <h1>Medicamentos de alta calidad, con <em>estándares internacionales.</em></h1>
+      <p class="hero-sub">En JEBC Pharma promovemos la salud y el bienestar con productos farmacéuticos seguros y confiables, al servicio de instituciones, clínicas y farmacias.</p>
+      <div class="hero-cta">
+        <a class="btn btn-blue" href="#catalogo">Explorar catálogo
+          <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="btn btn-ice" data-open-cart>
+          <svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>
+          Hacer un pedido
+        </button>
+      </div>
+      <div class="hero-marks">
+        <div class="mark">
+          <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg></span>
+          <span>Productos certificados<small>Registro sanitario vigente</small></span>
+        </div>
+        <div class="mark">
+          <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M2 17.5 12 22l10-4.5M2 12l10 4.5L22 12M12 2 2 6.5 12 11l10-4.5Z"/></svg></span>
+          <span>Cadena de frío<small>Logística controlada</small></span>
+        </div>
+        <div class="mark">
+          <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span>
+          <span>Cobertura nacional<small>Despacho institucional</small></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" style="--d:.15s" aria-hidden="true">
+      <div class="hv-glow"></div>
+      <div class="hv-panel">
+        <div class="hv-head">
+          <b>CONTROL DE CALIDAD</b>
+          <span class="hv-badge">LOTE VERIFICADO</span>
+        </div>
+        <div class="hv-ecg">
+          <svg viewBox="0 0 460 110" preserveAspectRatio="none">
+            <path class="ecg-base" d="M0 62 H460"/>
+            <path class="ecg-line" d="M0 62 H70 l10 -8 10 8 H140 l6 -14 8 44 10 -74 8 52 6 -8 H260 l10 -8 10 8 H330 l6 -12 8 38 10 -64 8 46 6 -8 H460"/>
+          </svg>
+        </div>
+        <div class="hv-rows">
+          <div class="hv-row"><b>Trazabilidad</b><span class="dotline"></span><span>Por lote y vencimiento</span></div>
+          <div class="hv-row"><b>Almacenamiento</b><span class="dotline"></span><span>2 °C – 8 °C · Monitoreado</span></div>
+          <div class="hv-row"><b>Farmacovigilancia</b><span class="dotline"></span><span>Activa</span></div>
+        </div>
+      </div>
+      <div class="hv-product">
+        <div class="hp-img">
+          <img src="https://jebcpharma.com/wp-content/uploads/2025/10/LEBOFLOX-LEVOFLOXACINA-100ml-01-300x300.jpg" alt=""
+               onerror="this.outerHTML='&lt;svg class=&quot;ph&quot; style=&quot;width:64px;height:64px;color:#3B9BFF&quot;&gt;&lt;use href=&quot;#ph-frasco&quot;/&gt;&lt;/svg&gt;'">
+        </div>
+        <span class="hp-cat">Antibióticos</span>
+        <b>LEBOFLOX</b>
+        <span>Levofloxacina 500 mg / 100 ml</span>
+      </div>
+      <div class="hv-seal">
+        <svg class="seal" aria-hidden="true"><use href="#seal"/></svg>
+        <span><b>ESTÁNDARES GMP</b><span>Buenas prácticas de manufactura</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="wrap stats-grid reveal">
+    <div class="stat">
+      <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 10h16M9 6v12"/></svg></span>
+      <div><b>14 categorías</b><span>Líneas terapéuticas</span></div>
+    </div>
+    <div class="stat">
+      <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg></span>
+      <div><b>Estándares GMP</b><span>Calidad internacional</span></div>
+    </div>
+    <div class="stat">
+      <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+      <div><b>Territorio nacional</b><span>Cobertura de despacho</span></div>
+    </div>
+    <div class="stat">
+      <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M16 3h5v5M21 3l-7.5 7.5M8 21H3v-5M3 21l7.5-7.5M21 16v5h-5M13.5 13.5 21 21M3 8V3h5M10.5 10.5 3 3"/></svg></span>
+      <div><b>Atención B2B</b><span>Clínicas · farmacias · instituciones</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORÍAS ============ -->
+<section class="cats sec" id="categorias" style="padding-bottom:30px">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:26px">
+      <span class="kicker">Líneas terapéuticas</span>
+      <h2>Explore por categoría</h2>
+    </div>
+    <div class="rail reveal" id="catRail"></div>
+  </div>
+</section>
+
+<!-- ============ CATÁLOGO ============ -->
+<section class="catalog sec" id="catalogo" style="padding-top:50px">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:24px">
+      <span class="kicker">Catálogo</span>
+      <h2>Productos disponibles</h2>
+      <p>Seleccione los productos y cantidades para conformar su orden de pedido institucional.</p>
+    </div>
+    <div class="toolbar reveal">
+      <div class="searchbox">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input type="text" id="searchInput" placeholder="Buscar por producto, principio activo o categoría…" aria-label="Buscar productos">
+      </div>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+    <div class="pills reveal" id="pillsRail" role="tablist" aria-label="Filtrar por categoría"></div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- ============ BANNER PEDIDO (animado) ============ -->
+<section class="sec" id="ordene" style="padding-top:26px;padding-bottom:26px">
+  <div class="wrap">
+    <div class="promo reveal">
+      <div class="promo-wave" aria-hidden="true">
+        <svg viewBox="0 0 900 90" preserveAspectRatio="none">
+          <path class="ecg-line" style="animation-duration:5.5s" d="M0 50 H140 l12 -9 12 9 H300 l7 -15 9 42 11 -66 9 46 7 -8 H520 l12 -9 12 9 H700 l7 -13 9 36 11 -58 9 42 7 -8 H900" />
+        </svg>
+      </div>
+      <span class="bub" style="left:8%"></span>
+      <span class="bub" style="left:24%;animation-delay:1.6s"></span>
+      <span class="bub" style="left:55%;animation-delay:3s"></span>
+      <span class="bub" style="left:73%;animation-delay:.8s"></span>
+      <span class="bub" style="left:90%;animation-delay:2.2s"></span>
+      <div class="promo-grid">
+        <div class="promo-copy">
+          <span class="kicker">Pedidos institucionales</span>
+          <h2>Envíe su lista de requerimientos y recíbala como una orden formal</h2>
+          <p>Conforme su pedido en línea: nuestro equipo lo recibe al instante en el correo corporativo, valida disponibilidad por lote y coordina el despacho con cadena de frío.</p>
+          <div class="promo-cta">
+            <button class="btn btn-white" data-open-cart>
+              <svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>
+              Hacer mi pedido
+            </button>
+            <a class="btn btn-night" href="#proceso">Ver cómo funciona</a>
+          </div>
+          <div class="promo-chips">
+            <span><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> Respuesta el mismo día</span>
+            <span><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg> Lotes verificados</span>
+            <span><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg> Despacho nacional</span>
+          </div>
+        </div>
+        <div class="promo-art" aria-hidden="true">
+          <div class="p-orb">
+            <div class="p-halo"></div>
+            <div class="p-ring"></div>
+            <div class="p-ring r2"></div>
+            <div class="p-shield">
+              <svg viewBox="0 0 64 72">
+                <path d="M32 3 6 12v22c0 16.5 11 29 26 34 15-5 26-17.5 26-34V12Z" fill="rgba(54,209,255,.09)" stroke="#5FD8FF" stroke-width="2"/>
+                <path d="M32 21v22M21 32h22" stroke="#AFEBFF" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <span class="cap c1"></span>
+          <span class="cap c2"></span>
+          <span class="cap c3"></span>
+          <span class="cap pillr"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section class="sec" id="proceso">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">Proceso de pedido</span>
+      <h2>Ordenar es simple y directo</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="s-ic"><svg class="ic" viewBox="0 0 24 24"><use href="#i-cart"/></svg></span>
+        <div class="n">01</div>
+        <h3>Conforme su pedido</h3>
+        <p>Agregue productos y cantidades desde el catálogo. Su orden se guarda automáticamente mientras navega.</p>
+      </div>
+      <div class="step reveal" style="--d:.08s">
+        <span class="s-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <div class="n">02</div>
+        <h3>Envíe la orden</h3>
+        <p>Complete los datos de su institución y envíe. La orden llega numerada y detallada a nuestro correo corporativo.</p>
+      </div>
+      <div class="step reveal" style="--d:.16s">
+        <span class="s-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span>
+        <div class="n">03</div>
+        <h3>Confirmación y despacho</h3>
+        <p>Nuestro equipo valida disponibilidad, confirma condiciones y coordina la entrega a su institución.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALIDAD ============ -->
+<section class="quality sec" id="calidad" style="padding-top:20px">
+  <div class="wrap">
+    <div class="q-panel reveal">
+      <div class="q-head">
+        <div>
+          <span class="kicker">Compromiso de calidad</span>
+          <h2>Excelencia farmacéutica, en cada lote</h2>
+        </div>
+        <p>Trabajamos con los más altos estándares para garantizar soluciones seguras y eficaces al servicio de la salud.</p>
+      </div>
+      <div class="q-grid">
+        <div class="q-card">
+          <span class="q-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg></span>
+          <b>Estándares GMP</b>
+          <span>Proveedores con buenas prácticas de manufactura y registro sanitario vigente.</span>
+        </div>
+        <div class="q-card">
+          <span class="q-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2v20M12 6l-3-2M12 6l3-2M12 18l-3 2M12 18l3 2M4 8l14 8M6.4 6.6 6 10M4 8l3.4.6M18 16l-.4 3.4M18 16l3.4.6M20 8 6 16M17.6 6.6l.4 3.4M20 8l-3.4.6M6.4 17.4 6 14M4 16l3.4-.6"/></svg></span>
+          <b>Cadena de frío</b>
+          <span>Almacenamiento y transporte con temperatura controlada y monitoreada.</span>
+        </div>
+        <div class="q-card">
+          <span class="q-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v4H4zM4 15h16v4H4z"/><path d="M8 9v6M16 9v6"/></svg></span>
+          <b>Trazabilidad de lotes</b>
+          <span>Control por lote y fecha de vencimiento en todo el flujo de distribución.</span>
+        </div>
+        <div class="q-card">
+          <span class="q-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2M8.5 11l1.8 1.8 3.4-3.6"/></svg></span>
+          <b>Farmacovigilancia</b>
+          <span>Seguimiento activo de la seguridad y desempeño de los productos.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOSOTROS ============ -->
+<section class="sec" id="nosotros">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <span class="kicker">Sobre nosotros</span>
+      <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:800;margin-top:12px">Bienvenidos a JEBC Pharma</h2>
+      <p>Nos dedicamos a la importación y venta de medicamentos de alta calidad, comprometidos con la salud y el bienestar de nuestros clientes. Con una amplia gama de productos que cumplen con los más estrictos estándares internacionales, facilitamos el acceso a soluciones efectivas y confiables en el ámbito farmacéutico.</p>
+      <div class="about-points">
+        <div class="a-point">
+          <svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+          <div><b>Proveedores de renombre</b><span>Alianzas con laboratorios que cumplen estándares internacionales.</span></div>
+        </div>
+        <div class="a-point">
+          <svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+          <div><b>Equipo altamente capacitado</b><span>Atención especializada para compras institucionales.</span></div>
+        </div>
+        <div class="a-point">
+          <svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+          <div><b>Materiales quirúrgicos y misceláneos</b><span>Portafolio complementario para el sector salud.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-panel reveal" style="--d:.1s">
+      <div class="mv-card">
+        <span class="kicker">Misión</span>
+        <p>Satisfacer las necesidades del mercado nacional de distribución de productos farmacéuticos y misceláneos, generando valor para nuestros clientes, empleados, accionistas y la sociedad.</p>
+      </div>
+      <div class="mv-card">
+        <span class="kicker">Visión</span>
+        <p>Ser un grupo empresarial altamente exitoso en importación y distribución de productos farmacéuticos y materiales quirúrgicos, con presencia en todo el territorio nacional.</p>
+      </div>
+      <div class="rif-plate">
+        <svg class="seal" aria-hidden="true"><use href="#seal"/></svg>
+        <span><b>REGISTRO FISCAL · RIF J-40187255-7</b><span>Importación y distribución nacional</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="sec" id="contacto" style="padding-top:16px">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>¿Listo para realizar su pedido?</h2>
+      <p>Conforme su orden desde el catálogo y recíbala confirmada por nuestro equipo comercial. Atención dedicada para clínicas, farmacias e instituciones.</p>
+      <button class="btn btn-white" data-open-cart>
+        <svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>
+        Revisar mi pedido
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot-in">
+    <div class="f-brand">
+      <span class="brand-txt" style="display:flex">
+        <svg class="seal" style="width:40px;height:40px" aria-hidden="true"><use href="#seal"/></svg>
+        <span class="brand-name">JEBC<small>PHARMA</small></span>
+      </span>
+      <p>Distribución de medicamentos con los más altos estándares internacionales, al servicio de la salud.</p>
+    </div>
+    <div class="f-col">
+      <b>NAVEGACIÓN</b>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#proceso">Cómo pedir</a>
+      <a href="#calidad">Calidad</a>
+      <a href="#nosotros">Sobre nosotros</a>
+    </div>
+    <div class="f-col">
+      <b>CATEGORÍAS</b>
+      <a href="#catalogo" data-cat="Analgésicos">Analgésicos</a>
+      <a href="#catalogo" data-cat="Antibióticos">Antibióticos</a>
+      <a href="#catalogo" data-cat="Anestésicos">Anestésicos</a>
+      <a href="#catalogo" data-cat="Suturas">Suturas</a>
+      <a href="#catalogo" data-cat="Todos">Ver todas →</a>
+    </div>
+    <div class="f-col">
+      <b>CONTACTO</b>
+      <ul class="f-contact">
+        <li><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg><span id="footEmail">ventas@jebcpharma.com</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg><span>Atención comercial B2B</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Despacho a todo el territorio nacional</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 JEBC Pharma · Todos los derechos reservados</span>
+    <span>RIF J-40187255-7 · Distribución farmacéutica</span>
+  </div>
+</footer>
+
+<!-- ============ DRAWER PEDIDO ============ -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Su pedido">
+  <div class="d-head">
+    <h3><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg> Su pedido <span id="drawerCount" style="color:var(--muted);font-weight:600;font-size:.82rem"></span></h3>
+    <button class="d-close" id="drawerClose" aria-label="Cerrar pedido">
+      <svg class="ic" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="d-body" id="drawerBody"></div>
+  <div class="d-foot" id="drawerFoot">
+    <div class="d-sum"><span>Renglones</span><b id="sumLines">0</b></div>
+    <div class="d-sum"><span>Unidades totales</span><b id="sumUnits">0</b></div>
+    <div class="d-note">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>
+      <span>Las condiciones comerciales y disponibilidad se confirman por nuestro equipo al recibir su orden.</span>
+    </div>
+    <button class="btn btn-blue" id="goCheckout">Continuar con la orden
+      <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <button class="d-clear" id="clearCart">Vaciar pedido</button>
+  </div>
+</aside>
+
+<!-- ============ MODAL CHECKOUT ============ -->
+<div class="modal" id="checkout" role="dialog" aria-modal="true" aria-label="Enviar orden de pedido">
+  <div class="modal-card">
+    <div id="checkoutMain">
+      <div class="mc-head">
+        <div>
+          <h3>Orden de pedido</h3>
+          <p>Complete los datos de su institución · La orden llegará a nuestro correo corporativo</p>
+        </div>
+        <button class="d-close" id="checkoutClose" aria-label="Cerrar">
+          <svg class="ic" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="mc-grid">
+        <form class="mc-form" id="orderForm" novalidate>
+          <div class="field">
+            <label for="fInst">Institución / Razón social <i>*</i></label>
+            <input type="text" id="fInst" autocomplete="organization" placeholder="Ej: Clínica Santa María, C.A.">
+          </div>
+          <div class="f-row">
+            <div class="field">
+              <label for="fRif">RIF</label>
+              <input type="text" id="fRif" placeholder="J-00000000-0">
+            </div>
+            <div class="field">
+              <label for="fName">Persona de contacto <i>*</i></label>
+              <input type="text" id="fName" autocomplete="name" placeholder="Nombre y apellido">
+            </div>
+          </div>
+          <div class="f-row">
+            <div class="field">
+              <label for="fEmail">Correo electrónico <i>*</i></label>
+              <input type="email" id="fEmail" autocomplete="email" placeholder="compras@institucion.com">
+            </div>
+            <div class="field">
+              <label for="fPhone">Teléfono <i>*</i></label>
+              <input type="tel" id="fPhone" autocomplete="tel" placeholder="+58 412 000 0000">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fAddr">Ciudad / Dirección de entrega</label>
+            <input type="text" id="fAddr" autocomplete="street-address" placeholder="Ciudad, estado y dirección de despacho">
+          </div>
+          <div class="field">
+            <label for="fNotes">Notas adicionales</label>
+            <textarea id="fNotes" placeholder="Condiciones, urgencia, referencias de compra…"></textarea>
+          </div>
+        </form>
+        <div class="mc-side">
+          <h4>RESUMEN DE LA ORDEN</h4>
+          <div class="mc-items" id="mcItems"></div>
+          <div class="mc-totals">
+            <div class="row"><span>Renglones</span><b id="mcLines">0</b></div>
+            <div class="row"><span>Unidades totales</span><b id="mcUnits">0</b></div>
+            <div class="row"><span>N.º de orden</span><b id="mcOrderNo">—</b></div>
+          </div>
+          <button class="btn btn-blue" id="sendOrder">
+            <svg class="ic" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2.5-7.5Z"/></svg>
+            Enviar orden
+          </button>
+          <p class="mc-alt">Recibirá la confirmación de nuestro equipo comercial.</p>
+        </div>
+      </div>
+    </div>
+    <div class="confirm" id="confirmView">
+      <div class="ok-badge"><svg class="ic" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></div>
+      <h3>¡Orden generada con éxito!</h3>
+      <div class="order-no" id="confirmOrderNo">JEBC-000000-0000</div>
+      <p id="confirmMsg">Su orden fue enviada al correo corporativo. Nuestro equipo comercial la validará y le contactará para confirmar disponibilidad y condiciones.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-ice" id="copyOrder">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+          Copiar orden
+        </button>
+        <a class="btn btn-ice" id="waOrder" href="#" target="_blank" rel="noopener" style="display:none">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3Z"/><path d="M8.8 9.2c.3-.8.9-.8 1.2-.1l.5 1c.1.3 0 .6-.2.8l-.5.5c.5 1 1.5 2 2.6 2.5l.5-.5c.2-.2.5-.3.8-.2l1 .5c.7.3.7.9-.1 1.2-2.6 1.2-6.4-2.6-5.8-5.7Z"/></svg>
+          Enviar por WhatsApp
+        </a>
+        <button class="btn btn-blue" id="newOrder">Nueva orden</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-zone" id="toastZone" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   CONFIGURACIÓN — EDITAR ANTES DE PUBLICAR
+   ============================================================ */
+var CONFIG = {
+  // ⚠️ Correo corporativo que RECIBE las órdenes:
+  ORDER_EMAIL: "ventas@jebcpharma.com",
+  // Envío directo desde la web (vía FormSubmit). La primera orden dispara
+  // un correo de activación a ORDER_EMAIL: hay que hacer clic en "Activate"
+  // una sola vez y a partir de ahí las órdenes llegan directo a la bandeja.
+  DIRECT_SEND: true,
+  // ⚠️ Opcional: número WhatsApp corporativo (solo dígitos, con código de país)
+  // Ej: "584120000000". Vacío = se oculta el botón de WhatsApp.
+  WHATSAPP_NUMBER: ""
+};
+
+/* ============ CATÁLOGO (fuente única de verdad) ============ */
+var IMG = "https://jebcpharma.com/wp-content/uploads/";
+var PRODUCTS = [
+  {id:"leboprazol", name:"LEBOPRAZOL", gen:"Omeprazol 40 mg", pres:"Polvo liofilizado · Vial IV", cat:"Protector Gástrico", img:IMG+"2025/10/LEBOPRAZOL-Omeprazol-40-mg-01-300x300.jpg"},
+  {id:"bromuronio", name:"BROMURONIO", gen:"Rocuronio Bromuro 50 mg/5 ml", pres:"Solución inyectable · Ampolla 5 ml", cat:"Anestésicos", img:IMG+"2025/10/Bromuronio-Rocuronio-Bromuro-50mg-5-mL-01-300x300.jpg"},
+  {id:"immunorel", name:"IMMUNOREL®", gen:"Inmunoglobulina Humana", pres:"Frasco 100 ml · IV", cat:"Plasmáticos", img:IMG+"2025/10/IMMONUREL-INMUNOGLOBULINA-100ml-01-300x300.jpg"},
+  {id:"lebolon", name:"LEBOLON", gen:"Sutura Nylon 2-0", pres:"Caja × 12 sobres", cat:"Suturas", img:IMG+"2025/10/LEBOLON-Sutura-Nylon-2.0-01-300x300.jpg"},
+  {id:"leboflox", name:"LEBOFLOX", gen:"Levofloxacina 500 mg/100 ml", pres:"Infusión IV · Frasco 100 ml", cat:"Antibióticos", img:IMG+"2025/10/LEBOFLOX-LEVOFLOXACINA-100ml-01-300x300.jpg"},
+  {id:"paracetamol-inf", name:"PARACETAMOL", gen:"Infusión 10 mg/ml", pres:"Frasco 100 ml · IV", cat:"Analgésicos", img:IMG+"2025/10/PARACETAMOL-Infusion-100ml-01-300x300.jpg"},
+  {id:"lebogut", name:"LEBOGUT", gen:"Sutura Crómico 3-0", pres:"Caja × 12 sobres", cat:"Suturas", img:IMG+"2025/10/LEBOGUT-Sutura-Cromico-3.0-01-300x300.jpg"},
+  {id:"lebotadina", name:"LEBOTADINA", gen:"Desloratadina Jarabe 0.5 mg/ml", pres:"Frasco 60 ml", cat:"Antialérgicos", img:IMG+"2025/12/LEBOTADINA-Desloratadina-Jarabe-0.5mg-ml-01-300x300.jpg"},
+  /* — Productos de muestra (ajustar / reemplazar con el catálogo real) — */
+  {id:"lebofenac", name:"LEBOFENAC", gen:"Diclofenac Sódico 75 mg/3 ml", pres:"Ampolla 3 ml · IM", cat:"Antiinflamatorios"},
+  {id:"lebopirin", name:"LEBOPIRIN", gen:"Dipirona 1 g/2 ml", pres:"Ampolla 2 ml · IV/IM", cat:"Antipirético"},
+  {id:"lebobrom", name:"LEBOBROM", gen:"Bromhexina Jarabe 8 mg/5 ml", pres:"Frasco 120 ml", cat:"Mucolíticos y Expectorantes"},
+  {id:"lebotuss", name:"LEBOTUSS", gen:"Ambroxol Jarabe 15 mg/5 ml", pres:"Frasco 120 ml", cat:"Jarabes"},
+  {id:"oxiton", name:"OXITÓN", gen:"Oxitocina 10 UI/ml", pres:"Ampolla 1 ml · IV/IM", cat:"Uterotónicos"},
+  {id:"adrenal", name:"ADRENAL", gen:"Epinefrina 1 mg/ml", pres:"Ampolla 1 ml", cat:"Vasoconstrictores"},
+  {id:"lebovit", name:"LEBOVIT B", gen:"Complejo B", pres:"Ampolla 3 ml · IM", cat:"Vitamínicos"},
+  {id:"lebocaina", name:"LEBOCAÍNA", gen:"Lidocaína 2 %", pres:"Vial 20 ml · Multidosis", cat:"Anestésicos"}
+];
+var CATEGORIES = ["Analgésicos","Antiinflamatorios","Anestésicos","Antialérgicos","Antibióticos","Antipirético","Jarabes","Mucolíticos y Expectorantes","Plasmáticos","Protector Gástrico","Suturas","Uterotónicos","Vasoconstrictores","Vitamínicos"];
+
+/* ============ UTILIDADES ============ */
+function $(s,c){return (c||document).querySelector(s)}
+function $all(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))}
+function esc(t){var d=document.createElement("div");d.textContent=t==null?"":String(t);return d.innerHTML}
+var reduceMotion=false;
+try{reduceMotion=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+function safeScroll(el){if(!el)return;try{el.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"})}catch(e){try{el.scrollIntoView()}catch(e2){}}}
+var store={
+  get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+function phFor(p){
+  var s=(p.pres||"").toLowerCase();
+  if(s.indexOf("ampolla")>-1)return "ph-ampolla";
+  if(s.indexOf("caja")>-1)return "ph-caja";
+  if(s.indexOf("vial")>-1&&s.indexOf("frasco")===-1)return "ph-vial";
+  return "ph-frasco";
+}
+function byId(id){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].id===id)return PRODUCTS[i];return null}
+
+/* ============ ESTADO ============ */
+var cart=store.get("jebc_cart")||{};        // {productId: qty}
+var activeCat="Todos", searchTerm="";
+var lastOrder=null;
+
+/* ============ TOASTS ============ */
+function toast(msg){
+  var zone=$("#toastZone");if(!zone)return;
+  var t=document.createElement("div");
+  t.className="toast";
+  t.innerHTML='<svg class="ic" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg><span>'+esc(msg)+"</span>";
+  zone.appendChild(t);
+  setTimeout(function(){t.classList.add("out");setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t)},320)},2600);
+}
+
+/* ============ RENDER: CATEGORÍAS ============ */
+function renderCats(){
+  var rail=$("#catRail");if(!rail)return;
+  var icons={
+    "Analgésicos":'<path d="M8.5 3.5h7v5a3.5 3.5 0 0 1-7 0Z"/><path d="M10 8.8V20a2 2 0 0 0 4 0V8.8"/>',
+    "Antiinflamatorios":'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
+    "Anestésicos":'<path d="m18 4 2 2M14 6l4 4M7.5 16.5 4 20M6 14l4 4 8.5-8.5-4-4Z"/><path d="m9.5 12.5 2 2"/>',
+    "Antialérgicos":'<path d="M12 3c3 4 6 6.8 6 10a6 6 0 0 1-12 0c0-3.2 3-6 6-10Z"/>',
+    "Antibióticos":'<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-40 12 12)"/><path d="m9.4 9.4 5.2 5.2"/>',
+    "Antipirético":'<path d="M12 4a2 2 0 0 1 2 2v7.2a4 4 0 1 1-4 0V6a2 2 0 0 1 2-2Z"/><path d="M12 10v6"/>',
+    "Jarabes":'<rect x="8.5" y="3" width="7" height="4" rx="1.2"/><path d="M9.5 7v2.6C7.5 10.7 6 12.9 6 15.5V19a2.5 2.5 0 0 0 2.5 2.5h7A2.5 2.5 0 0 0 18 19v-3.5c0-2.6-1.5-4.8-3.5-5.9V7"/>',
+    "Mucolíticos y Expectorantes":'<path d="M9 4h6M12 4v5"/><path d="M7 21a5 5 0 0 1-1-9.9V9h12v2.1A5 5 0 0 1 17 21Z"/>',
+    "Plasmáticos":'<path d="M7 3h10l-1.2 4H8.2Z"/><path d="M8 7v11a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3V7M8 13h8"/>',
+    "Protector Gástrico":'<path d="M9 3v3a4 4 0 0 0 4 4 5 5 0 0 1 5 5c0 3.3-2.7 6-6 6a8 8 0 0 1-8-8V9"/>',
+    "Suturas":'<path d="M4 18c5-8 11-8 16-12M8 20l2.5-2.5M12 20.5 15 17.5M16 21l2.5-2.5"/>',
+    "Uterotónicos":'<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>',
+    "Vasoconstrictores":'<path d="M4 12h4l2-4 3 8 2-4h5"/>',
+    "Vitamínicos":'<path d="m12 2 2.7 5.6 6.3.8-4.6 4.3 1.2 6.3L12 16l-5.6 3 1.2-6.3L3 8.4l6.3-.8Z"/>'
+  };
+  var html="";
+  for(var i=0;i<CATEGORIES.length;i++){
+    var c=CATEGORIES[i],n=0;
+    for(var j=0;j<PRODUCTS.length;j++)if(PRODUCTS[j].cat===c)n++;
+    html+='<button class="cat-card" data-goto-cat="'+esc(c)+'">'
+        + '<span class="c-ic"><svg class="ic" viewBox="0 0 24 24">'+(icons[c]||icons["Antibióticos"])+"</svg></span>"
+        + "<b>"+esc(c)+"</b><span>"+n+(n===1?" producto":" productos")+"</span></button>";
+  }
+  rail.innerHTML=html;
+}
+
+/* ============ RENDER: FILTROS + GRID ============ */
+function renderPills(){
+  var rail=$("#pillsRail");if(!rail)return;
+  var cats=["Todos"].concat(CATEGORIES),html="";
+  for(var i=0;i<cats.length;i++){
+    html+='<button class="pill'+(cats[i]===activeCat?" active":"")+'" data-cat="'+esc(cats[i])+'" role="tab" aria-selected="'+(cats[i]===activeCat)+'">'+esc(cats[i])+"</button>";
+  }
+  rail.innerHTML=html;
+}
+function filtered(){
+  var q=searchTerm.trim().toLowerCase();
+  return PRODUCTS.filter(function(p){
+    var okCat=activeCat==="Todos"||p.cat===activeCat;
+    var okQ=!q||(p.name+" "+p.gen+" "+p.cat).toLowerCase().indexOf(q)>-1;
+    return okCat&&okQ;
+  });
+}
+function mediaHTML(p){
+  if(p.img){
+    return '<img src="'+esc(p.img)+'" alt="'+esc(p.name+" "+p.gen)+'" loading="lazy" '
+         + 'onerror="this.outerHTML=\'<svg class=&quot;ph&quot;><use href=&quot;#'+phFor(p)+'&quot;/></svg>\'">';
+  }
+  return '<svg class="ph" aria-hidden="true"><use href="#'+phFor(p)+'"/></svg>';
+}
+function renderGrid(){
+  var grid=$("#productGrid");if(!grid)return;
+  var list=filtered(),html="";
+  for(var i=0;i<list.length;i++){
+    var p=list[i];
+    html+='<article class="pc" data-id="'+esc(p.id)+'">'
+        + '<div class="pc-media"><span class="pc-cat">'+esc(p.cat)+"</span>"+mediaHTML(p)+"</div>"
+        + '<div class="pc-body"><h3>'+esc(p.name)+'</h3><p class="pc-gen">'+esc(p.gen)+"</p>"
+        + '<p class="pc-pres"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3.3 8.3 8.7 4.8 8.7-4.8M12 13v8.5"/></svg>'+esc(p.pres)+"</p>"
+        + '<div class="pc-foot">'
+        + '<div class="qty"><button type="button" data-q="-1" aria-label="Restar">−</button>'
+        + '<input type="number" value="1" min="1" max="9999" aria-label="Cantidad de '+esc(p.name)+'">'
+        + '<button type="button" data-q="1" aria-label="Sumar">+</button></div>'
+        + '<button class="pc-add" data-add="'+esc(p.id)+'"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>Agregar</button>'
+        + "</div></div></article>";
+  }
+  if(!list.length){
+    html='<div class="empty-cat"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>'
+       + '<b style="display:block;font-family:var(--font-d);color:var(--ink);margin-bottom:4px">Sin resultados</b>'
+       + "Pruebe con otro término o categoría.</div>";
+  }
+  grid.innerHTML=html;
+  var rc=$("#resultCount");
+  if(rc)rc.innerHTML="<b>"+list.length+"</b> "+(list.length===1?"producto":"productos");
+}
+
+/* ============ CARRITO ============ */
+function cartLines(){return Object.keys(cart).length}
+function cartUnits(){var n=0;for(var k in cart)n+=cart[k];return n}
+function updateBadge(bump){
+  var el=$("#cartCount");if(!el)return;
+  el.textContent=String(cartUnits());
+  if(bump){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
+}
+function addToCart(id,qty){
+  qty=Math.max(1,Math.min(9999,parseInt(qty,10)||1));
+  cart[id]=(cart[id]||0)+qty;
+  store.set("jebc_cart",cart);
+  var p=byId(id);
+  toast((p?p.name:"Producto")+" agregado al pedido ×"+qty);
+  updateBadge(true);renderDrawer();
+}
+function setQty(id,qty){
+  qty=parseInt(qty,10)||0;
+  if(qty<=0)delete cart[id];else cart[id]=Math.min(9999,qty);
+  store.set("jebc_cart",cart);
+  updateBadge();renderDrawer();
+}
+function clearCart(){cart={};store.set("jebc_cart",cart);updateBadge();renderDrawer()}
+function renderDrawer(){
+  var body=$("#drawerBody"),foot=$("#drawerFoot");if(!body)return;
+  var ids=Object.keys(cart);
+  $("#drawerCount").textContent=ids.length?("· "+ids.length+(ids.length===1?" renglón":" renglones")):"";
+  if(!ids.length){
+    body.innerHTML='<div class="d-empty"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>'
+      +"<b>Su pedido está vacío</b>Agregue productos desde el catálogo para conformar su orden.</div>";
+    foot.style.display="none";return;
+  }
+  foot.style.display="";
+  var html="";
+  for(var i=0;i<ids.length;i++){
+    var p=byId(ids[i]);if(!p)continue;
+    var thumb=p.img
+      ? '<img src="'+esc(p.img)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<svg class=&quot;ph&quot;><use href=&quot;#'+phFor(p)+'&quot;/></svg>\'">'
+      : '<svg class="ph" aria-hidden="true"><use href="#'+phFor(p)+'"/></svg>';
+    html+='<div class="cd-item" data-id="'+esc(p.id)+'">'
+        + '<div class="cd-thumb">'+thumb+"</div>"
+        + '<div class="cd-info"><b>'+esc(p.name)+"</b><span>"+esc(p.gen)+"<br>"+esc(p.pres)+"</span></div>"
+        + '<div class="cd-side">'
+        + '<div class="qty"><button type="button" data-dq="-1" aria-label="Restar">−</button>'
+        + '<input type="number" value="'+cart[p.id]+'" min="0" max="9999" aria-label="Cantidad de '+esc(p.name)+'">'
+        + '<button type="button" data-dq="1" aria-label="Sumar">+</button></div>'
+        + '<button class="cd-remove" data-remove="'+esc(p.id)+'"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13"/></svg>Quitar</button>'
+        + "</div></div>";
+  }
+  body.innerHTML=html;
+  $("#sumLines").textContent=String(cartLines());
+  $("#sumUnits").textContent=String(cartUnits());
+}
+
+/* ============ DRAWER / MODAL ============ */
+var overlay=$("#overlay"),drawer=$("#drawer"),checkout=$("#checkout");
+function lock(v){document.body.classList.toggle("locked",v)}
+function openDrawer(){renderDrawer();overlay.classList.add("show");drawer.classList.add("open");lock(true)}
+function closeDrawer(){drawer.classList.remove("open");if(!checkout.classList.contains("show")){overlay.classList.remove("show");lock(false)}}
+function openCheckout(){
+  if(!cartLines()){openDrawer();toast("Agregue productos para continuar");return}
+  closeDrawer();
+  $("#checkoutMain").style.display="";
+  $("#confirmView").classList.remove("show");
+  renderCheckoutSummary();
+  overlay.classList.add("show");checkout.classList.add("show");lock(true);
+  var f=$("#fInst");if(f)try{f.focus()}catch(e){}
+}
+function closeCheckout(){checkout.classList.remove("show");overlay.classList.remove("show");lock(false)}
+function renderCheckoutSummary(){
+  var box=$("#mcItems"),html="",ids=Object.keys(cart);
+  for(var i=0;i<ids.length;i++){
+    var p=byId(ids[i]);if(!p)continue;
+    html+='<div class="mc-item"><b>'+esc(p.name)+" · "+esc(p.gen)+"</b><span>× "+cart[p.id]+"</span></div>";
+  }
+  box.innerHTML=html;
+  $("#mcLines").textContent=String(cartLines());
+  $("#mcUnits").textContent=String(cartUnits());
+  $("#mcOrderNo").textContent=nextOrderId(false);
+}
+
+/* ============ ORDEN ============ */
+function pad(n){return n<10?"0"+n:String(n)}
+var pendingOrderId=null;
+function nextOrderId(commit){
+  if(!pendingOrderId){
+    var d=new Date();
+    var rnd=Math.floor(1000+Math.random()*9000);
+    pendingOrderId="JEBC-"+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+"-"+rnd;
+  }
+  var id=pendingOrderId;
+  if(commit)pendingOrderId=null;
+  return id;
+}
+function orderText(data){
+  var d=new Date();
+  var L=[];
+  L.push("ORDEN DE PEDIDO — JEBC PHARMA");
+  L.push("N.º de orden: "+data.id);
+  L.push("Fecha: "+pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()+" "+pad(d.getHours())+":"+pad(d.getMinutes()));
+  L.push("------------------------------------------");
+  L.push("DATOS DEL CLIENTE");
+  L.push("Institución: "+data.inst);
+  if(data.rif)L.push("RIF: "+data.rif);
+  L.push("Contacto: "+data.name);
+  L.push("Correo: "+data.email);
+  L.push("Teléfono: "+data.phone);
+  if(data.addr)L.push("Entrega: "+data.addr);
+  L.push("------------------------------------------");
+  L.push("PRODUCTOS SOLICITADOS");
+  var i=1;
+  for(var k in cart){
+    var p=byId(k);if(!p)continue;
+    L.push(i+". "+p.name+" — "+p.gen+" ("+p.pres+") — Cant: "+cart[k]);
+    i++;
+  }
+  L.push("------------------------------------------");
+  L.push("Renglones: "+cartLines()+" · Unidades totales: "+cartUnits());
+  if(data.notes)L.push("Notas: "+data.notes);
+  L.push("");
+  L.push("Orden generada desde jebcpharma.com");
+  return L.join("\n");
+}
+function validate(){
+  var ok=true;
+  ["fInst","fName","fEmail","fPhone"].forEach(function(id){
+    var el=$("#"+id);
+    var v=(el.value||"").trim();
+    var valid=v.length>1;
+    if(id==="fEmail")valid=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    el.classList.toggle("err",!valid);
+    if(!valid)ok=false;
+  });
+  return ok;
+}
+function collect(){
+  return {
+    id:nextOrderId(true),
+    inst:$("#fInst").value.trim(),
+    rif:$("#fRif").value.trim(),
+    name:$("#fName").value.trim(),
+    email:$("#fEmail").value.trim(),
+    phone:$("#fPhone").value.trim(),
+    addr:$("#fAddr").value.trim(),
+    notes:$("#fNotes").value.trim()
+  };
+}
+function mailtoSend(text,data){
+  var subject="Nueva orden "+data.id+" — "+data.inst;
+  var href="mailto:"+CONFIG.ORDER_EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(text);
+  try{window.location.href=href}catch(e){}
+}
+function directSend(text,data){
+  if(!CONFIG.DIRECT_SEND||typeof fetch!=="function")return Promise.reject(new Error("direct-off"));
+  var ctrl=null,signal;
+  try{ctrl=new AbortController();signal=ctrl.signal;setTimeout(function(){ctrl.abort()},9000)}catch(e){}
+  return fetch("https://formsubmit.co/ajax/"+encodeURIComponent(CONFIG.ORDER_EMAIL),{
+    method:"POST",
+    headers:{"Content-Type":"application/json",Accept:"application/json"},
+    signal:signal,
+    body:JSON.stringify({
+      _subject:"Nueva orden "+data.id+" — "+data.inst,
+      _template:"box",
+      "N.º de orden":data.id,
+      "Institución":data.inst,
+      "RIF":data.rif||"—",
+      "Contacto":data.name,
+      "Correo":data.email,
+      "Teléfono":data.phone,
+      "Entrega":data.addr||"—",
+      "Detalle de la orden":text
+    })
+  }).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()});
+}
+function showConfirm(data,direct){
+  lastOrder=orderText(data);
+  $("#checkoutMain").style.display="none";
+  var view=$("#confirmView");
+  $("#confirmOrderNo").textContent=data.id;
+  $("#confirmMsg").textContent=direct
+    ? "Su orden fue enviada directamente a nuestro correo corporativo. El equipo comercial la validará y le contactará para confirmar disponibilidad y condiciones."
+    : "Se abrió su cliente de correo con la orden lista para enviar a "+CONFIG.ORDER_EMAIL+". Si no se abrió, use «Copiar orden» y envíela manualmente.";
+  var wa=$("#waOrder");
+  if(CONFIG.WHATSAPP_NUMBER){
+    wa.style.display="";
+    wa.href="https://wa.me/"+CONFIG.WHATSAPP_NUMBER+"?text="+encodeURIComponent(lastOrder);
+  }else{wa.style.display="none"}
+  view.classList.add("show");
+  clearCart();
+}
+function submitOrder(){
+  if(!validate()){toast("Complete los campos obligatorios");return}
+  var btn=$("#sendOrder");
+  btn.disabled=true;btn.innerHTML="Enviando orden…";
+  var data=collect();
+  var text=orderText(data);
+  directSend(text,data).then(function(){
+    showConfirm(data,true);
+  }).catch(function(){
+    mailtoSend(text,data);
+    showConfirm(data,false);
+  }).then(function(){
+    btn.disabled=false;
+    btn.innerHTML='<svg class="ic" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2.5-7.5Z"/></svg>Enviar orden';
+  });
+}
+
+/* ============ EVENTOS ============ */
+document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("button,a"):null;
+  if(!t)return;
+
+  if(t.id==="cartOpen"||t.hasAttribute("data-open-cart")){e.preventDefault();openDrawer();return}
+  if(t.id==="drawerClose"){closeDrawer();return}
+  if(t.id==="goCheckout"){openCheckout();return}
+  if(t.id==="clearCart"){clearCart();toast("Pedido vaciado");return}
+  if(t.id==="checkoutClose"){closeCheckout();return}
+  if(t.id==="sendOrder"){submitOrder();return}
+  if(t.id==="newOrder"){closeCheckout();return}
+  if(t.id==="copyOrder"){
+    if(lastOrder){
+      var done=function(){toast("Orden copiada al portapapeles")};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastOrder).then(done,done)}
+      else{
+        var ta=document.createElement("textarea");ta.value=lastOrder;document.body.appendChild(ta);
+        ta.select();try{document.execCommand("copy")}catch(err){}document.body.removeChild(ta);done();
+      }
+    }
+    return;
+  }
+  if(t.id==="burger"){
+    var nav=$("#mNav");var open=nav.classList.toggle("open");
+    t.setAttribute("aria-expanded",open?"true":"false");return;
+  }
+  if(t.closest("#mNav")){$("#mNav").classList.remove("open")}
+
+  var addId=t.getAttribute("data-add");
+  if(addId){
+    var card=t.closest(".pc");
+    var input=card?card.querySelector(".qty input"):null;
+    addToCart(addId,input?input.value:1);
+    if(input)input.value=1;
+    return;
+  }
+  var q=t.getAttribute("data-q");
+  if(q){
+    var inp=t.parentNode.querySelector("input");
+    inp.value=Math.max(1,Math.min(9999,(parseInt(inp.value,10)||1)+parseInt(q,10)));
+    return;
+  }
+  var dq=t.getAttribute("data-dq");
+  if(dq){
+    var item=t.closest(".cd-item");
+    var id=item.getAttribute("data-id");
+    setQty(id,(cart[id]||0)+parseInt(dq,10));
+    return;
+  }
+  var rem=t.getAttribute("data-remove");
+  if(rem){setQty(rem,0);toast("Producto retirado del pedido");return}
+
+  var pill=t.getAttribute("data-cat");
+  if(pill!==null&&t.classList.contains("pill")){
+    activeCat=pill;renderPills();renderGrid();return;
+  }
+  var gotoCat=t.getAttribute("data-goto-cat")||(t.getAttribute("data-cat")&&!t.classList.contains("pill")?t.getAttribute("data-cat"):null);
+  if(gotoCat){
+    e.preventDefault();
+    activeCat=gotoCat==="Todos"?"Todos":gotoCat;
+    renderPills();renderGrid();
+    safeScroll($("#catalogo"));
+    return;
+  }
+});
+document.addEventListener("input",function(e){
+  if(e.target&&e.target.id==="searchInput"){searchTerm=e.target.value;renderGrid()}
+  var item=e.target.closest?e.target.closest(".cd-item"):null;
+  if(item&&e.target.matches("input")){setQty(item.getAttribute("data-id"),e.target.value)}
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    if(checkout.classList.contains("show"))closeCheckout();
+    else if(drawer.classList.contains("open"))closeDrawer();
+    $("#mNav").classList.remove("open");
+  }
+});
+overlay.addEventListener("click",function(){
+  if(checkout.classList.contains("show"))closeCheckout();
+  closeDrawer();
+});
+
+/* ============ HEADER + REVEAL ============ */
+window.addEventListener("scroll",function(){
+  var h=$("#header");if(h)h.classList.toggle("scrolled",(window.scrollY||0)>8);
+},{passive:true});
+(function(){
+  var els=$all(".reveal");
+  if(reduceMotion||typeof IntersectionObserver==="undefined"){
+    els.forEach(function(el){el.classList.add("in")});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}
+    });
+  },{threshold:.1});
+  els.forEach(function(el){io.observe(el)});
+})();
+
+/* ============ INIT ============ */
+renderCats();renderPills();renderGrid();renderDrawer();updateBadge();
+var fe=$("#footEmail");if(fe)fe.textContent=CONFIG.ORDER_EMAIL;
+})();
+</script>
+</body>
+</html>

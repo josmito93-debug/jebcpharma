@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JEBC Pharma — Distribución Farmacéutica de Alta Calidad</title>
+  <meta name="description" content="Importación y distribución de medicamentos con los más altos estándares internacionales GMP. Pedidos institucionales con despacho a todo el territorio nacional.">
+  <link rel="canonical" href="https://jebcpharma.com/">
+  <link rel="icon" href="wp-content/uploads/2025/10/cropped-cropped-logo-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="wp-content/uploads/2025/10/cropped-cropped-logo-180x180.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="assets/css/jebc-custom.css">
+  <style>
+    /* Hero animations and visual accents */
+    .hero { position: relative; padding: 78px 0 56px; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image: radial-gradient(rgba(59,155,255,.28) 1px, transparent 1.4px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(760px 560px at 78% 40%, #000, transparent 72%);
+      -webkit-mask-image: radial-gradient(760px 560px at 78% 40%, #000, transparent 72%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 48px; align-items: center; position: relative; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px;
+      font-family: var(--font-d); font-size: .68rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase;
+      color: var(--sky-ink); background: rgba(255,255,255,.8); border: 1px solid var(--sky-soft);
+      border-radius: 999px; padding: 9px 18px; backdrop-filter: blur(8px); box-shadow: var(--sh-sm);
+    }
+    .hero-eyebrow .ic { width: 15px; height: 15px; color: var(--blue); }
+    .hero h1 { font-size: clamp(2.35rem, 4.6vw, 3.7rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 20px; }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(100deg, var(--blue) 10%, var(--blue-dark) 45%, var(--sky) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-sub { font-size: 1.05rem; color: #47617F; max-width: 46ch; margin-bottom: 30px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+    .hero-marks { display: flex; flex-wrap: wrap; gap: 22px; }
+    .mark { display: flex; align-items: center; gap: 11px; font-size: .8rem; font-weight: 600; color: #33507A; }
+    .mark .m-ic {
+      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--blue); flex: none;
+      background: linear-gradient(150deg, #fff, var(--sky-pale)); border: 1px solid var(--sky-soft); box-shadow: var(--sh-sm);
+    }
+    .mark .m-ic .ic { width: 19px; height: 19px; }
+    .mark small { display: block; font-weight: 500; color: var(--muted); font-size: .7rem; }
+    
+    .hero-visual { position: relative; min-height: 520px; }
+    .hv-glow {
+      position: absolute; inset: 6% -4% 0 0; border-radius: 40px;
+      background: radial-gradient(420px 320px at 62% 40%, rgba(59,155,255,.22), transparent 70%);
+      filter: blur(4px);
+    }
+    .hv-panel {
+      position: absolute; left: 6%; top: 6%; right: 14%; bottom: 20%;
+      background: rgba(255,255,255,.75); border: 1px solid rgba(200,225,255,.9);
+      border-radius: 28px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--sh-md), inset 0 1px 0 #fff; overflow: hidden;
+    }
+    .hv-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+    .hv-head b { font-family: var(--font-d); font-size: .78rem; letter-spacing: .08em; color: var(--ink); }
+    .hv-badge {
+      font-size: .62rem; font-weight: 700; letter-spacing: .1em; color: var(--ok);
+      background: rgba(31,122,67,.1); border: 1px solid rgba(31,122,67,.25);
+      padding: 5px 11px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .hv-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .hv-ecg { padding: 20px 10px 6px; }
+    .hv-ecg svg { width: 100%; height: 110px; overflow: visible; }
+    .ecg-base { stroke: rgba(59,155,255,.3); stroke-width: 1.5; fill: none; }
+    .ecg-line {
+      stroke: url(#ecgGrad); stroke-width: 2.6; fill: none;
+      filter: drop-shadow(0 0 6px rgba(14,111,232,.45));
+      stroke-dasharray: 920; stroke-dashoffset: 920;
+      animation: ecg 4.2s linear infinite;
+    }
+    @keyframes ecg { 0% { stroke-dashoffset: 920; } 62% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -920; } }
+    .hv-rows { padding: 6px 22px 20px; display: grid; gap: 9px; }
+    .hv-row { display: flex; align-items: center; justify-content: space-between; font-size: .74rem; color: var(--muted); }
+    .hv-row b { color: var(--ink); font-weight: 600; }
+    .hv-row .dotline { flex: 1; margin: 0 12px; border-bottom: 1.5px dotted var(--sky-soft); }
+    
+    .hv-product {
+      position: absolute; right: 0; top: 34%; width: 230px; border-radius: 20px; padding: 14px;
+      background: #fff; border: 1px solid var(--sky-soft);
+      box-shadow: var(--sh-md); animation: float-a 7s ease-in-out infinite;
+    }
+    .hv-product .hp-img { height: 130px; border-radius: 14px; background: var(--sky-pale); display: grid; place-items: center; overflow: hidden; margin-bottom: 12px; }
+    .hv-product .hp-img img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+    .hv-product .hp-cat { font-size: .6rem; font-weight: 700; letter-spacing: .12em; color: var(--sky-ink); text-transform: uppercase; }
+    .hv-product b { display: block; font-family: var(--font-d); font-size: .85rem; margin: 3px 0 2px; }
+    .hv-product span { font-size: .7rem; color: var(--muted); }
+    
+    .hv-seal {
+      position: absolute; left: -2%; bottom: 8%; display: flex; align-items: center; gap: 12px;
+      background: linear-gradient(150deg, var(--night), #114787); color: #D8E9FF;
+      border: 1px solid rgba(59,155,255,.5); border-radius: 18px; padding: 13px 18px;
+      box-shadow: 0 22px 46px rgba(4,18,40,.4); animation: float-b 8s ease-in-out infinite;
+    }
+    .hv-seal .seal { width: 42px; height: 42px; flex: none; color: var(--sky); }
+    .hv-seal b { display: block; font-family: var(--font-d); font-size: .74rem; letter-spacing: .1em; }
+    .hv-seal span { font-size: .64rem; color: rgba(216,233,255,.7); }
+    @keyframes float-a { 50% { transform: translateY(-12px); } }
+    @keyframes float-b { 50% { transform: translateY(-9px); } }
+
+    /* Stats Grid */
+    .stats { padding: 10px 0 4px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stat {
+      display: flex; align-items: center; gap: 14px; padding: 20px 22px;
+      background: rgba(255,255,255,.85); border: 1px solid var(--sky-soft); border-radius: var(--r-md);
+      box-shadow: var(--sh-sm); backdrop-filter: blur(6px);
+    }
+    .stat .m-ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; color: var(--blue); flex: none; background: linear-gradient(150deg,#fff,var(--sky-pale)); border: 1px solid var(--sky-soft); }
+    .stat b { display: block; font-family: var(--font-d); font-weight: 800; font-size: 1.02rem; line-height: 1.2; }
+    .stat span { font-size: .74rem; color: var(--muted); }
+
+    /* Categories Rail */
+    .cats .rail {
+      display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 13px;
+      overflow-x: auto; padding: 6px 4px 18px; scrollbar-width: none; scroll-snap-type: x proximity;
+    }
+    .cats .rail::-webkit-scrollbar { display: none; }
+    .cat-card {
+      scroll-snap-align: start; text-align: left;
+      background: var(--paper); border: 1px solid var(--sky-soft); border-radius: var(--r-md);
+      padding: 18px 16px; transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    .cat-card:hover { transform: translateY(-5px); box-shadow: var(--sh-md); border-color: var(--sky); }
+    .cat-card .c-ic {
+      width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: var(--blue);
+      background: linear-gradient(150deg,var(--sky-pale),#fff); border: 1px solid var(--sky-soft); margin-bottom: 12px;
+    }
+    .cat-card b { display: block; font-family: var(--font-d); font-size: .8rem; line-height: 1.25; }
+    .cat-card span { font-size: .68rem; color: var(--muted); }
+
+    /* Promo Animated Banner */
+    .promo {
+      position: relative; border-radius: 34px; overflow: hidden; color: #EAF5FF;
+      background:
+        radial-gradient(560px 320px at 84% 8%, rgba(54,209,255,.22), transparent 62%),
+        radial-gradient(480px 300px at 6% 96%, rgba(14,111,232,.30), transparent 62%),
+        linear-gradient(125deg, #04101F 0%, #061A33 48%, #0B2E5C 100%);
+      box-shadow: 0 38px 84px rgba(4,18,40,.45); padding: 60px 58px;
+    }
+    .promo-wave { position: absolute; left: 0; right: 0; bottom: 6%; opacity: .4; pointer-events: none; }
+    .promo-wave svg { width: 100%; height: 90px; overflow: visible; }
+    .promo-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; z-index: 2; }
+    .promo-copy .kicker { color: #8FE6FF; }
+    .promo-copy .kicker::before { background: linear-gradient(90deg, #36D1FF, var(--blue)); }
+    .promo-copy h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; color: #F2F9FF; margin-top: 12px; }
+    .promo-copy p { color: rgba(214,236,255,.72); margin: 14px 0 26px; font-size: .95rem; max-width: 46ch; }
+    .promo-cta { display: flex; gap: 13px; flex-wrap: wrap; }
+    .promo-chips { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 26px; }
+    .promo-chips span { display: inline-flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 600; color: rgba(214,236,255,.8); }
+    .promo-chips .ic { width: 15px; height: 15px; color: #5FD8FF; }
+    .promo-art { position: relative; min-height: 300px; }
+    .p-orb { position: absolute; left: 50%; top: 50%; width: 230px; height: 230px; transform: translate(-50%,-50%); }
+    .p-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0 68%, rgba(95,216,255,.95) 82%, transparent 94%);
+      -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+      mask: radial-gradient(closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px));
+      animation: p-spin 6.5s linear infinite; filter: drop-shadow(0 0 8px rgba(95,216,255,.7));
+    }
+    .p-ring.r2 { inset: -26px; animation-duration: 11s; animation-direction: reverse; opacity: .55; }
+    .p-halo { position: absolute; inset: -46px; border-radius: 50%; background: radial-gradient(circle, rgba(54,209,255,.28), transparent 62%); animation: p-breathe 4.5s ease-in-out infinite; }
+    @keyframes p-spin { to { transform: rotate(360deg); } }
+    @keyframes p-breathe { 50% { transform: scale(1.12); opacity: .75; } }
+    .p-shield { position: absolute; inset: 0; display: grid; place-items: center; }
+    .p-shield svg { width: 112px; height: 126px; filter: drop-shadow(0 0 18px rgba(95,216,255,.55)); animation: p-breathe 4.5s ease-in-out infinite; }
+    .cap { position: absolute; border-radius: 999px; box-shadow: 0 12px 28px rgba(4,18,40,.5), inset 0 2px 5px rgba(255,255,255,.55); z-index: 3; }
+    .cap.c1 { width: 70px; height: 27px; left: 6%; top: 14%; transform: rotate(-26deg); background: linear-gradient(90deg, #36D1FF 0 50%, #F2FAFF 50% 100%); animation: float-a 6s ease-in-out infinite; }
+    .cap.c2 { width: 56px; height: 22px; right: 4%; top: 26%; transform: rotate(22deg); background: linear-gradient(90deg, #0E6FE8 0 50%, #CBE7FF 50% 100%); animation: float-b 7.5s ease-in-out infinite; }
+    .cap.c3 { width: 62px; height: 24px; left: 12%; bottom: 10%; transform: rotate(14deg); background: linear-gradient(90deg, #8FE6FF 0 50%, #FFFFFF 50% 100%); animation: float-a 8.5s ease-in-out infinite; }
+    .cap.pillr { width: 34px; height: 34px; border-radius: 50%; right: 12%; bottom: 6%; background: radial-gradient(circle at 34% 30%, #F2FAFF, #9CD6FF 58%, #3B9BFF); animation: float-b 6.8s ease-in-out infinite; }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative; }
+    .step {
+      position: relative; background: var(--paper); border: 1px solid var(--sky-soft); border-radius: var(--r-lg);
+      padding: 30px 26px; box-shadow: var(--sh-sm); overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .step:hover { transform: translateY(-5px); box-shadow: var(--sh-md); }
+    .step .n {
+      font-family: var(--font-d); font-weight: 800; font-size: 3.2rem; line-height: 1;
+      background: linear-gradient(160deg, var(--sky) 0%, var(--sky-soft) 90%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .step h3 { font-size: 1.04rem; font-weight: 800; margin: 14px 0 8px; }
+    .step p { font-size: .85rem; color: var(--muted); }
+    .step .s-ic {
+      position: absolute; top: 24px; right: 22px; width: 46px; height: 46px; border-radius: 13px;
+      display: grid; place-items: center; color: var(--blue);
+      background: linear-gradient(150deg, var(--sky-pale), #fff); border: 1px solid var(--sky-soft);
+    }
+
+    /* Quality Panel */
+    .quality { padding: 0; }
+    .q-panel {
+      position: relative; border-radius: 34px; overflow: hidden; color: #DFEDFF;
+      background:
+        radial-gradient(640px 340px at 86% 0%, rgba(14,111,232,.28), transparent 62%),
+        radial-gradient(520px 320px at 4% 100%, rgba(59,155,255,.22), transparent 62%),
+        linear-gradient(130deg, var(--night-2) 0%, var(--night) 52%, #10437F 100%);
+      box-shadow: 0 38px 80px rgba(4,18,40,.4); padding: 64px 58px;
+    }
+    .q-head { position: relative; display: flex; align-items: end; justify-content: space-between; gap: 26px; flex-wrap: wrap; margin-bottom: 38px; }
+    .q-head .kicker { color: var(--sky); }
+    .q-head h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 800; margin-top: 12px; color: #EFF6FF; }
+    .q-head p { color: rgba(223,237,255,.65); max-width: 44ch; font-size: .92rem; }
+    .q-grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .q-card {
+      background: rgba(255,255,255,.045); border: 1px solid rgba(59,155,255,.32); border-radius: var(--r-md);
+      padding: 24px 22px; backdrop-filter: blur(6px);
+      transition: transform .3s ease, border-color .3s ease, background .3s ease;
+    }
+    .q-card:hover { transform: translateY(-5px); border-color: var(--sky); background: rgba(255,255,255,.07); }
+    .q-card .q-ic {
+      width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; color: var(--sky);
+      background: rgba(59,155,255,.12); border: 1px solid rgba(59,155,255,.35); margin-bottom: 16px;
+      box-shadow: 0 0 26px rgba(59,155,255,.18);
+    }
+    .q-card b { display: block; font-family: var(--font-d); font-size: .92rem; color: #EFF6FF; margin-bottom: 6px; }
+    .q-card span { font-size: .78rem; color: rgba(223,237,255,.62); }
+
+    /* CTA Band */
+    .cta-band {
+      position: relative; border-radius: 30px; overflow: hidden; color: #fff; text-align: center;
+      background:
+        radial-gradient(520px 300px at 12% 0%, rgba(255,255,255,.14), transparent 60%),
+        linear-gradient(130deg, var(--blue-deep) 0%, var(--blue) 55%, #35B5FF 120%);
+      padding: 64px 30px; box-shadow: 0 30px 70px rgba(14,111,232,.35);
+    }
+    .cta-band h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; margin-bottom: 12px; }
+    .cta-band p { color: rgba(255,255,255,.85); max-width: 52ch; margin: 0 auto 28px; font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <div class="bg-light" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- SVG Sprite Definitions -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="ecgGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#36D1FF"/><stop offset=".55" stop-color="#0E6FE8"/><stop offset="1" stop-color="#36D1FF"/>
+      </linearGradient>
+      <symbol id="seal" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="24" cy="24" r="16.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".7"/>
+        <path d="M17.5 24.5 22 29l9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9 31c2.4 1.2 3.4 2.8 3.8 5M39 31c-2.4 1.2-3.4 2.8-3.8 5M9 17c2.4-1.2 3.4-2.8 3.8-5M39 17c-2.4-1.2-3.4-2.8-3.8-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+      </symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24">
+        <circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/>
+        <path d="M3 4h2l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h7.8a1.6 1.6 0 0 0 1.6-1.2L20.6 8H6"/>
+      </symbol>
+      <symbol id="ph-ampolla" viewBox="0 0 48 48">
+        <path d="M21 6h6M22.5 6v6.5c0 1.5.8 2.4 2 3.2M25.5 6v6.5c0 1.5-.8 2.4-2 3.2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M18 22c0-3.4 2.7-6.2 6-6.2s6 2.8 6 6.2v14a6 6 0 0 1-12 0Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <path d="M18 27h12" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+      </symbol>
+      <symbol id="ph-frasco" viewBox="0 0 48 48">
+        <rect x="18.5" y="5" width="11" height="6.5" rx="1.6" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <path d="M20 11.5v4.2c-3.2 1.4-5.5 4.6-5.5 8.3V38a5 5 0 0 0 5 5h9a5 5 0 0 0 5-5V24c0-3.7-2.3-6.9-5.5-8.3v-4.2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+        <rect x="18" y="24" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".75"/>
+      </symbol>
+      <symbol id="ph-caja" viewBox="0 0 48 48">
+        <path d="M6 16 24 7l18 9-18 9Z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+        <path d="M6 16v16l18 9V25M42 16v16l-18 9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="ph-vial" viewBox="0 0 48 48">
+        <rect x="16" y="10" width="16" height="5" rx="1.6" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <path d="M18 15v22a6 6 0 0 0 6 6 6 6 0 0 0 6-6V15" stroke="currentColor" stroke-width="1.8" fill="none"/>
+        <path d="M18 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ ANUNCIO ============ -->
+  <div class="announce">
+    <div class="wrap">
+      <span><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg> Despacho a todo el territorio nacional</span>
+      <span><b>RIF J-40187255-7</b></span>
+      <span><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg> Estándares internacionales GMP</span>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html" aria-label="JEBC Pharma — Inicio">
+        <img src="wp-content/uploads/2025/10/weblogo_jebcpharma_hor.png" alt="JEBC Pharma" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <span class="brand-txt">
+          <svg class="seal" style="width:38px;height:38px;color:var(--sky)" aria-hidden="true"><use href="#seal"/></svg>
+          <span class="brand-name">JEBC<small>PHARMA</small></span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="tienda/">Catálogo</a>
+        <a href="sobre-nosotros/">Sobre Nosotros</a>
+        <a href="contacto/">Contacto</a>
+      </nav>
+      <div class="header-cta">
+        <button class="cart-btn" id="cartOpen" aria-label="Abrir pedido">
+          <svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>
+          <span class="lbl">Mi pedido</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="m-nav" id="mNav" aria-label="Menú móvil">
+      <a href="index.html" class="active">Inicio</a>
+      <a href="tienda/">Catálogo de Productos</a>
+      <a href="sobre-nosotros/">Sobre Nosotros</a>
+      <a href="contacto/">Contacto</a>
+      <a href="carrito/">Ver Carrito / Pedido</a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="hero-eyebrow">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg>
+          Distribuidora Farmacéutica B2B
+        </span>
+        <h1>Medicamentos de alta calidad, con <em>estándares internacionales.</em></h1>
+        <p class="hero-sub">En JEBC Pharma promovemos la salud y el bienestar con productos farmacéuticos seguros, certificados y trazables al servicio de clínicas, hospitales y farmacias en todo el país.</p>
+        <div class="hero-cta">
+          <a class="btn btn-blue" href="tienda/">
+            Explorar catálogo completo
+            <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <button class="btn btn-ice" data-open-cart>
+            <svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>
+            Hacer un pedido
+          </button>
+        </div>
+        <div class="hero-marks">
+          <div class="mark">
+            <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg></span>
+            <span>Productos certificados<small>Registro sanitario vigente</small></span>
+          </div>
+          <div class="mark">
+            <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M2 17.5 12 22l10-4.5M2 12l10 4.5L22 12M12 2 2 6.5 12 11l10-4.5Z"/></svg></span>
+            <span>Cadena de frío<small>Logística 2 °C – 8 °C</small></span>
+          </div>
+          <div class="mark">
+            <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span>
+            <span>Despacho nacional<small>Envíos institucionales</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" style="--d:.15s" aria-hidden="true">
+        <div class="hv-glow"></div>
+        <div class="hv-panel">
+          <div class="hv-head">
+            <b>CONTROL DE CALIDAD</b>
+            <span class="hv-badge">LOTE VERIFICADO</span>
+          </div>
+          <div class="hv-ecg">
+            <svg viewBox="0 0 460 110" preserveAspectRatio="none">
+              <path class="ecg-base" d="M0 62 H460"/>
+              <path class="ecg-line" d="M0 62 H70 l10 -8 10 8 H140 l6 -14 8 44 10 -74 8 52 6 -8 H260 l10 -8 10 8 H330 l6 -12 8 38 10 -64 8 46 6 -8 H460"/>
+            </svg>
+          </div>
+          <div class="hv-rows">
+            <div class="hv-row"><b>Trazabilidad</b><span class="dotline"></span><span>Por lote y vencimiento</span></div>
+            <div class="hv-row"><b>Almacenamiento</b><span class="dotline"></span><span>2 °C – 8 °C · Monitoreado</span></div>
+            <div class="hv-row"><b>Farmacovigilancia</b><span class="dotline"></span><span>Monitoreo Activo</span></div>
+          </div>
+        </div>
+        <div class="hv-product">
+          <div class="hp-img">
+            <img src="wp-content/uploads/2025/10/LEBOFLOX-LEVOFLOXACINA-100ml-01-300x300.jpg" alt="LEBOFLOX" onerror="this.outerHTML='<svg class=\'ph\' style=\'width:64px;height:64px;color:#3B9BFF\'><use href=\'#ph-frasco\'/></svg>'">
+          </div>
+          <span class="hp-cat">Antibióticos</span>
+          <b>LEBOFLOX</b>
+          <span>Levofloxacina 500 mg / 100 ml</span>
+        </div>
+        <div class="hv-seal">
+          <svg class="seal" aria-hidden="true"><use href="#seal"/></svg>
+          <span><b>ESTÁNDARES GMP</b><span>Buenas prácticas de manufactura</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="stats">
+    <div class="wrap stats-grid reveal">
+      <div class="stat">
+        <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 10h16M9 6v12"/></svg></span>
+        <div><b>14 Líneas</b><span>Categorías terapéuticas</span></div>
+      </div>
+      <div class="stat">
+        <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg></span>
+        <div><b>Estándares GMP</b><span>Calidad internacional</span></div>
+      </div>
+      <div class="stat">
+        <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+        <div><b>Cobertura Total</b><span>Despacho a todo el país</span></div>
+      </div>
+      <div class="stat">
+        <span class="m-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M16 3h5v5M21 3l-7.5 7.5M8 21H3v-5M3 21l7.5-7.5M21 16v5h-5M13.5 13.5 21 21M3 8V3h5M10.5 10.5 3 3"/></svg></span>
+        <div><b>Atención B2B</b><span>Clínicas, farmacias y hospitales</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORÍAS ============ -->
+  <section class="cats sec" id="categorias" style="padding-bottom:30px">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:26px">
+        <span class="kicker">Líneas terapéuticas</span>
+        <h2>Explore por categoría</h2>
+      </div>
+      <div class="rail reveal" id="catRail"></div>
+    </div>
+  </section>
+
+  <!-- ============ CATÁLOGO INTERACTIVO ============ -->
+  <section class="catalog sec" id="catalogo" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:24px">
+        <span class="kicker">Catálogo Farmacéutico</span>
+        <h2>Productos disponibles</h2>
+        <p>Seleccione los productos y cantidades para conformar su orden de requerimiento institucional con un solo clic.</p>
+      </div>
+      <div class="toolbar reveal">
+        <div class="searchbox">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input type="text" id="searchInput" placeholder="Buscar por producto, principio activo o categoría…" aria-label="Buscar productos">
+        </div>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="pills reveal" id="pillsRail" role="tablist" aria-label="Filtrar por categoría"></div>
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ BANNER ANIMADO PEDIDO ============ -->
+  <section class="sec" id="ordene" style="padding-top:26px;padding-bottom:26px">
+    <div class="wrap">
+      <div class="promo reveal">
+        <div class="promo-wave" aria-hidden="true">
+          <svg viewBox="0 0 900 90" preserveAspectRatio="none">
+            <path class="ecg-line" style="animation-duration:5.5s" d="M0 50 H140 l12 -9 12 9 H300 l7 -15 9 42 11 -66 9 46 7 -8 H520 l12 -9 12 9 H700 l7 -13 9 36 11 -58 9 42 7 -8 H900" />
+          </svg>
+        </div>
+        <div class="promo-grid">
+          <div class="promo-copy">
+            <span class="kicker">Pedidos institucionales</span>
+            <h2>Envíe su lista de requerimientos y recíbala como una orden formal</h2>
+            <p>Conforme su pedido en línea: nuestro equipo comercial lo recibe al instante, valida disponibilidad por lote y coordina el despacho con control de temperatura.</p>
+            <div class="promo-cta">
+              <button class="btn btn-white" data-open-cart>
+                <svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>
+                Conformar mi pedido
+              </button>
+              <a class="btn btn-night" href="#proceso">Ver cómo funciona</a>
+            </div>
+            <div class="promo-chips">
+              <span><svg class="ic" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> Respuesta comercial rápida</span>
+              <span><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg> Lotes certificados</span>
+              <span><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg> Cobertura nacional</span>
+            </div>
+          </div>
+          <div class="promo-art" aria-hidden="true">
+            <div class="p-orb">
+              <div class="p-halo"></div>
+              <div class="p-ring"></div>
+              <div class="p-ring r2"></div>
+              <div class="p-shield">
+                <svg viewBox="0 0 64 72">
+                  <path d="M32 3 6 12v22c0 16.5 11 29 26 34 15-5 26-17.5 26-34V12Z" fill="rgba(54,209,255,.09)" stroke="#5FD8FF" stroke-width="2"/>
+                  <path d="M32 21v22M21 32h22" stroke="#AFEBFF" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+            <span class="cap c1"></span>
+            <span class="cap c2"></span>
+            <span class="cap c3"></span>
+            <span class="cap pillr"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESO DE PEDIDO ============ -->
+  <section class="sec" id="proceso">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="kicker">Proceso de pedido</span>
+        <h2>Ordenar es simple y directo</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="s-ic"><svg class="ic" viewBox="0 0 24 24"><use href="#i-cart"/></svg></span>
+          <div class="n">01</div>
+          <h3>Conforme su pedido</h3>
+          <p>Agregue productos y cantidades desde el catálogo. Su orden se guarda de forma persistente mientras navega por el sitio.</p>
+        </div>
+        <div class="step reveal" style="--d:.08s">
+          <span class="s-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div class="n">02</div>
+          <h3>Envíe la orden</h3>
+          <p>Complete los datos de su clínica, institución o farmacia. La orden se envía codificada y con número único de seguimiento.</p>
+        </div>
+        <div class="step reveal" style="--d:.16s">
+          <span class="s-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span>
+          <div class="n">03</div>
+          <h3>Confirmación y despacho</h3>
+          <p>Nuestro equipo valida disponibilidad, confirma condiciones de pago y coordina la entrega con cadena de frío.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CALIDAD Y CERTIFICACIONES ============ -->
+  <section class="quality sec" id="calidad" style="padding-top:20px">
+    <div class="wrap">
+      <div class="q-panel reveal">
+        <div class="q-head">
+          <div>
+            <span class="kicker">Compromiso de calidad</span>
+            <h2>Excelencia farmacéutica, en cada lote</h2>
+          </div>
+          <p>Trabajamos con los más altos estándares para garantizar soluciones seguras, trazables y eficaces para el sector salud.</p>
+        </div>
+        <div class="q-grid">
+          <div class="q-card">
+            <span class="q-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 12 2 2 4-4.5"/></svg></span>
+            <b>Estándares GMP</b>
+            <span>Proveedores y laboratorios con certificación de buenas prácticas de manufactura vigentes.</span>
+          </div>
+          <div class="q-card">
+            <span class="q-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2v20M12 6l-3-2M12 6l3-2M12 18l-3 2M12 18l3 2M4 8l14 8M6.4 6.6 6 10M4 8l3.4.6M18 16l-.4 3.4M18 16l3.4.6M20 8 6 16M17.6 6.6l.4 3.4M20 8l-3.4.6M6.4 17.4 6 14M4 16l3.4-.6"/></svg></span>
+            <b>Cadena de frío</b>
+            <span>Almacenamiento y transporte monitoreado continuamente entre 2 °C y 8 °C.</span>
+          </div>
+          <div class="q-card">
+            <span class="q-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v4H4zM4 15h16v4H4z"/><path d="M8 9v6M16 9v6"/></svg></span>
+            <b>Trazabilidad total</b>
+            <span>Control minucioso por número de lote y fecha de vencimiento en todo el flujo logístico.</span>
+          </div>
+          <div class="q-card">
+            <span class="q-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2M8.5 11l1.8 1.8 3.4-3.6"/></svg></span>
+            <b>Farmacovigilancia</b>
+            <span>Protocolos activos de seguimiento de seguridad y farmacovigilancia permanente.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE NOSOTROS PREVIEW ============ -->
+  <section class="sec" id="nosotros">
+    <div class="wrap about-grid" style="display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center">
+      <div class="about-copy reveal">
+        <span class="kicker">Sobre nosotros</span>
+        <h2 style="font-size:clamp(1.6rem,2.8vw,2.2rem);font-weight:800;margin-top:12px">Bienvenidos a JEBC Pharma</h2>
+        <p style="color:#47617F;font-size:.96rem;margin-top:14px">Nos dedicamos a la importación y distribución de medicamentos de alta calidad, comprometidos con la salud y el bienestar. Con una amplia gama de productos que cumplen con los más estrictos estándares internacionales, facilitamos el acceso a soluciones terapéuticas confiables.</p>
+        <div class="about-points" style="display:grid;gap:12px;margin-top:24px">
+          <div style="display:flex;gap:13px;align-items:flex-start">
+            <svg class="ic" style="color:var(--blue);margin-top:2px" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+            <div><b>Laboratorios internacionales de renombre</b><span style="display:block;font-size:.82rem;color:var(--muted)">Alianzas estratégicas con fabricantes de alto nivel.</span></div>
+          </div>
+          <div style="display:flex;gap:13px;align-items:flex-start">
+            <svg class="ic" style="color:var(--blue);margin-top:2px" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+            <div><b>Equipo altamente capacitado</b><span style="display:block;font-size:.82rem;color:var(--muted)">Asesoría técnica y atención comercial personalizada para compras B2B.</span></div>
+          </div>
+          <div style="display:flex;gap:13px;align-items:flex-start">
+            <svg class="ic" style="color:var(--blue);margin-top:2px" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg>
+            <div><b>Material quirúrgico y suturas</b><span style="display:block;font-size:.82rem;color:var(--muted)">Portafolio integral de suturas y material médico-quirúrgico especializado.</span></div>
+          </div>
+        </div>
+        <div style="margin-top:24px">
+          <a class="btn btn-ice" href="sobre-nosotros/">Conocer más sobre nosotros →</a>
+        </div>
+      </div>
+      <div class="about-panel reveal" style="--d:.1s">
+        <div class="mv-card">
+          <span class="kicker">Misión</span>
+          <p>Satisfacer las necesidades del mercado nacional de distribución de productos farmacéuticos y misceláneos, generando valor para nuestros clientes, empleados, aliados y la sociedad.</p>
+        </div>
+        <div class="mv-card">
+          <span class="kicker">Visión</span>
+          <p>Ser una distribuidora farmacéutica líder y referente en importación, suministro y logística de medicamentos y materiales quirúrgicos en todo el territorio nacional.</p>
+        </div>
+        <div class="rif-plate">
+          <svg class="seal" style="width:40px;height:40px;color:var(--sky)" aria-hidden="true"><use href="#seal"/></svg>
+          <span><b>REGISTRO FISCAL · RIF J-40187255-7</b><span>Importación y distribución farmacéutica</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINAL ============ -->
+  <section class="sec" id="contacto-cta" style="padding-top:16px">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <h2>¿Listo para realizar su orden institucional?</h2>
+        <p>Conforme su pedido en línea y reciba confirmación personalizada de nuestro equipo comercial con las mejores condiciones para su institución.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-white" data-open-cart>
+            <svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>
+            Revisar mi pedido actual
+          </button>
+          <a class="btn btn-night" href="contacto/">Contactar a un asesor comercial</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap foot-in">
+      <div class="f-brand">
+        <span class="brand-txt" style="display:flex;align-items:center;gap:10px">
+          <svg class="seal" style="width:40px;height:40px;color:var(--sky)" aria-hidden="true"><use href="#seal"/></svg>
+          <span class="brand-name">JEBC<small>PHARMA</small></span>
+        </span>
+        <p>Distribución de medicamentos con los más altos estándares internacionales GMP, al servicio de la salud y el bienestar nacional.</p>
+      </div>
+      <div class="f-col">
+        <b>NAVEGACIÓN</b>
+        <a href="index.html">Inicio</a>
+        <a href="tienda/">Catálogo de Productos</a>
+        <a href="sobre-nosotros/">Sobre Nosotros</a>
+        <a href="contacto/">Contacto & Ubicación</a>
+        <a href="carrito/">Mi Carrito / Pedido</a>
+      </div>
+      <div class="f-col">
+        <b>LÍNEAS TERAPÉUTICAS</b>
+        <a href="categoria-producto/antibioticos/">Antibióticos</a>
+        <a href="categoria-producto/analgesicos/">Analgésicos</a>
+        <a href="categoria-producto/anestesicos/">Anestésicos</a>
+        <a href="categoria-producto/suturas/">Suturas Quirúrgicas</a>
+        <a href="tienda/">Ver todas las líneas →</a>
+      </div>
+      <div class="f-col">
+        <b>CONTACTO CORPORATIVO</b>
+        <ul class="f-contact">
+          <li><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg><span>ventas@jebcpharma.com</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4Z"/></svg><span>+58 414.441.5858 / +58 412.000.0000</span></li>
+          <li><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>CC Conjunto Inmobiliario Alfa Center, Valencia, Venezuela</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>© 2026 JEBC Pharma, C.A. · Todos los derechos reservados</span>
+      <span>RIF J-40187255-7 · Distribución Farmacéutica</span>
+    </div>
+  </footer>
+
+  <!-- ============ DRAWER DE PEDIDO ============ -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Su pedido">
+    <div class="d-head">
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg> Su pedido <span id="drawerCount" style="color:var(--muted);font-weight:600;font-size:.82rem"></span></h3>
+      <button class="d-close" id="drawerClose" aria-label="Cerrar pedido">
+        <svg class="ic" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="d-body" id="drawerBody"></div>
+    <div class="d-foot" id="drawerFoot">
+      <div class="d-sum"><span>Renglones</span><b id="sumLines">0</b></div>
+      <div class="d-sum"><span>Unidades totales</span><b id="sumUnits">0</b></div>
+      <div class="d-note">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.5M12 11v5"/></svg>
+        <span>Las condiciones comerciales y disponibilidad por lote se confirman formalmente por nuestro equipo.</span>
+      </div>
+      <button class="btn btn-blue" id="goCheckout">
+        Continuar con la orden
+        <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button class="d-clear" id="clearCart">Vaciar pedido</button>
+    </div>
+  </aside>
+
+  <!-- ============ MODAL CHECKOUT ============ -->
+  <div class="modal" id="checkout" role="dialog" aria-modal="true" aria-label="Enviar orden de pedido">
+    <div class="modal-card">
+      <div id="checkoutMain">
+        <div class="mc-head">
+          <div>
+            <h3>Orden de requerimiento</h3>
+            <p>Complete los datos de su institución · La orden llegará al instante a nuestro correo corporativo</p>
+          </div>
+          <button class="d-close" id="checkoutClose" aria-label="Cerrar">
+            <svg class="ic" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="mc-grid">
+          <form class="mc-form" id="orderForm" novalidate>
+            <div class="field">
+              <label for="fInst">Institución / Razón social <i>*</i></label>
+              <input type="text" id="fInst" autocomplete="organization" placeholder="Ej: Clínica Santa María, C.A.">
+            </div>
+            <div class="f-row">
+              <div class="field">
+                <label for="fRif">RIF</label>
+                <input type="text" id="fRif" placeholder="J-00000000-0">
+              </div>
+              <div class="field">
+                <label for="fName">Persona de contacto <i>*</i></label>
+                <input type="text" id="fName" autocomplete="name" placeholder="Nombre y apellido">
+              </div>
+            </div>
+            <div class="f-row">
+              <div class="field">
+                <label for="fEmail">Correo electrónico <i>*</i></label>
+                <input type="email" id="fEmail" autocomplete="email" placeholder="compras@institucion.com">
+              </div>
+              <div class="field">
+                <label for="fPhone">Teléfono / Celular <i>*</i></label>
+                <input type="tel" id="fPhone" autocomplete="tel" placeholder="+58 412 000 0000">
+              </div>
+            </div>
+            <div class="field">
+              <label for="fAddr">Ciudad / Dirección de entrega</label>
+              <input type="text" id="fAddr" autocomplete="street-address" placeholder="Ciudad, estado y dirección de despacho">
+            </div>
+            <div class="field">
+              <label for="fNotes">Observaciones o requerimientos especiales</label>
+              <textarea id="fNotes" placeholder="Urgencia, condiciones de pago, números de orden de compra interna…"></textarea>
+            </div>
+          </form>
+          <div class="mc-side">
+            <h4>RESUMEN DE LA ORDEN</h4>
+            <div class="mc-items" id="mcItems"></div>
+            <div class="mc-totals">
+              <div class="row"><span>Renglones</span><b id="mcLines">0</b></div>
+              <div class="row"><span>Unidades totales</span><b id="mcUnits">0</b></div>
+              <div class="row"><span>N.º de orden</span><b id="mcOrderNo">—</b></div>
+            </div>
+            <button class="btn btn-blue" id="sendOrder">
+              <svg class="ic" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2.5-7.5Z"/></svg>
+              Enviar orden formal
+            </button>
+            <p class="mc-alt">Recibirá respuesta formal y factura proforma de nuestra gerencia comercial.</p>
+          </div>
+        </div>
+      </div>
+      <div class="confirm" id="confirmView">
+        <div class="ok-badge"><svg class="ic" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></div>
+        <h3>¡Orden transmitida con éxito!</h3>
+        <div class="order-no" id="confirmOrderNo">JEBC-000000-0000</div>
+        <p id="confirmMsg">Su orden fue enviada a nuestro equipo comercial. Le contactaremos en breve para coordinar lote y despacho.</p>
+        <div class="confirm-actions">
+          <button class="btn btn-ice" id="copyOrder">
+            <svg class="ic" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+            Copiar resumen de orden
+          </button>
+          <a class="btn btn-ice" id="waOrder" href="#" target="_blank" rel="noopener" style="display:none">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3Z"/><path d="M8.8 9.2c.3-.8.9-.8 1.2-.1l.5 1c.1.3 0 .6-.2.8l-.5.5c.5 1 1.5 2 2.6 2.5l.5-.5c.2-.2.5-.3.8-.2l1 .5c.7.3.7.9-.1 1.2-2.6 1.2-6.4-2.6-5.8-5.7Z"/></svg>
+            Enviar por WhatsApp
+          </a>
+          <button class="btn btn-blue" id="newOrder">Aceptar y cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-zone" id="toastZone" aria-live="polite"></div>
+
+  <!-- Scripts: GSAP & Application Core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/jebc-app.js"></script>
+  <script>
+    (function() {
+      // Render Category Rail & Grid for Homepage
+      function renderHomeCats() {
+        var rail = document.getElementById("catRail");
+        if (!rail || !window.JEBC) return;
+        var icons = {
+          "Analgésicos": '<path d="M8.5 3.5h7v5a3.5 3.5 0 0 1-7 0Z"/><path d="M10 8.8V20a2 2 0 0 0 4 0V8.8"/>',
+          "Antibióticos": '<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-40 12 12)"/><path d="m9.4 9.4 5.2 5.2"/>',
+          "Anestésicos": '<path d="m18 4 2 2M14 6l4 4M7.5 16.5 4 20M6 14l4 4 8.5-8.5-4-4Z"/><path d="m9.5 12.5 2 2"/>',
+          "Antialérgicos": '<path d="M12 3c3 4 6 6.8 6 10a6 6 0 0 1-12 0c0-3.2 3-6 6-10Z"/>',
+          "Antipirético": '<path d="M12 4a2 2 0 0 1 2 2v7.2a4 4 0 1 1-4 0V6a2 2 0 0 1 2-2Z"/><path d="M12 10v6"/>',
+          "Jarabes": '<rect x="8.5" y="3" width="7" height="4" rx="1.2"/><path d="M9.5 7v2.6C7.5 10.7 6 12.9 6 15.5V19a2.5 2.5 0 0 0 2.5 2.5h7A2.5 2.5 0 0 0 18 19v-3.5c0-2.6-1.5-4.8-3.5-5.9V7"/>',
+          "Mucolíticos y Expectorantes": '<path d="M9 4h6M12 4v5"/><path d="M7 21a5 5 0 0 1-1-9.9V9h12v2.1A5 5 0 0 1 17 21Z"/>',
+          "Plasmáticos": '<path d="M7 3h10l-1.2 4H8.2Z"/><path d="M8 7v11a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3V7M8 13h8"/>',
+          "Protector Gástrico": '<path d="M9 3v3a4 4 0 0 0 4 4 5 5 0 0 1 5 5c0 3.3-2.7 6-6 6a8 8 0 0 1-8-8V9"/>',
+          "Suturas": '<path d="M4 18c5-8 11-8 16-12M8 20l2.5-2.5M12 20.5 15 17.5M16 21l2.5-2.5"/>',
+          "Uterotónicos": '<circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/>',
+          "Vasoconstrictores": '<path d="M4 12h4l2-4 3 8 2-4h5"/>',
+          "Vitamínicos": '<path d="m12 2 2.7 5.6 6.3.8-4.6 4.3 1.2 6.3L12 16l-5.6 3 1.2-6.3L3 8.4l6.3-.8Z"/>'
+        };
+        var html = "";
+        for (var i = 0; i < JEBC.CATEGORIES.length; i++) {
+          var c = JEBC.CATEGORIES[i], n = 0;
+          for (var j = 0; j < JEBC.PRODUCTS.length; j++) {
+            if (JEBC.PRODUCTS[j].cat === c) n++;
+          }
+          html += '<button class="cat-card" data-cat="' + c + '">'
+            + '<span class="c-ic"><svg class="ic" viewBox="0 0 24 24">' + (icons[c] || icons["Antibióticos"]) + '</svg></span>'
+            + '<b>' + c + '</b><span>' + n + (n === 1 ? ' producto' : ' productos') + '</span></button>';
+        }
+        rail.innerHTML = html;
+      }
+
+      var currentFilter = "Todos";
+      var searchVal = "";
+
+      function renderHomePills() {
+        var rail = document.getElementById("pillsRail");
+        if (!rail || !window.JEBC) return;
+        var cats = ["Todos"].concat(JEBC.CATEGORIES);
+        var html = "";
+        for (var i = 0; i < cats.length; i++) {
+          var active = cats[i] === currentFilter ? " active" : "";
+          html += '<button class="pill' + active + '" data-cat="' + cats[i] + '">' + cats[i] + '</button>';
+        }
+        rail.innerHTML = html;
+      }
+
+      function renderHomeGrid() {
+        var grid = document.getElementById("productGrid");
+        if (!grid || !window.JEBC) return;
+        var q = searchVal.trim().toLowerCase();
+        var list = JEBC.PRODUCTS.filter(function(p) {
+          var okCat = currentFilter === "Todos" || p.cat === currentFilter;
+          var okQ = !q || (p.name + " " + p.generic + " " + p.cat + " " + p.desc).toLowerCase().indexOf(q) > -1;
+          return okCat && okQ;
+        });
+
+        var html = "";
+        for (var i = 0; i < list.length; i++) {
+          var p = list[i];
+          var media = p.img
+            ? '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy" onerror="this.outerHTML=\'<svg class=&quot;ph&quot;><use href=&quot;#' + JEBC.phFor(p) + '&quot;/></svg>\'">'
+            : '<svg class="ph"><use href="#' + JEBC.phFor(p) + '"/></svg>';
+
+          html += '<article class="pc" data-id="' + p.id + '">'
+            + '<div class="pc-media"><span class="pc-cat">' + p.cat + '</span><a href="producto/' + p.slug + '/" style="display:contents">' + media + '</a></div>'
+            + '<div class="pc-body">'
+            + '<h3><a href="producto/' + p.slug + '/">' + p.name + '</a></h3>'
+            + '<p class="pc-gen">' + p.generic + '</p>'
+            + '<p class="pc-pres"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3.3 8.3 8.7 4.8 8.7-4.8M12 13v8.5"/></svg>' + p.pres + '</p>'
+            + '<div class="pc-foot">'
+            + '<div class="qty"><button type="button" data-q="-1" aria-label="Restar">−</button>'
+            + '<input type="number" value="1" min="1" max="9999" aria-label="Cantidad">'
+            + '<button type="button" data-q="1" aria-label="Sumar">+</button></div>'
+            + '<button class="pc-add" data-add="' + p.id + '"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg> Agregar</button>'
+            + '</div></div></article>';
+        }
+
+        if (!list.length) {
+          html = '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;background:#fff;border:1.5px dashed var(--sky-soft);border-radius:16px;color:var(--muted)">'
+            + '<svg class="ic" style="width:38px;height:38px;margin:0 auto 12px;color:var(--sky)" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>'
+            + '<b style="display:block;color:var(--ink);margin-bottom:4px">No se encontraron productos</b>Intente con otro término o categoría.</div>';
+        }
+
+        grid.innerHTML = html;
+        var rc = document.getElementById("resultCount");
+        if (rc) rc.innerHTML = '<b>' + list.length + '</b> ' + (list.length === 1 ? 'producto' : 'productos');
+      }
+
+      document.addEventListener("DOMContentLoaded", function() {
+        renderHomeCats();
+        renderHomePills();
+        renderHomeGrid();
+
+        document.addEventListener("click", function(e) {
+          var btn = e.target.closest ? e.target.closest(".cat-card, .pill") : null;
+          if (btn && btn.getAttribute("data-cat")) {
+            currentFilter = btn.getAttribute("data-cat");
+            renderHomePills();
+            renderHomeGrid();
+            if (btn.classList.contains("cat-card")) {
+              var catSec = document.getElementById("catalogo");
+              if (catSec) catSec.scrollIntoView({ behavior: "smooth" });
+            }
+          }
+        });
+
+        var sInput = document.getElementById("searchInput");
+        if (sInput) {
+          sInput.addEventListener("input", function(e) {
+            searchVal = e.target.value;
+            renderHomeGrid();
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
