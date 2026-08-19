@@ -1640,7 +1640,31 @@ h1, h2, h3, h4, h5, h6 {
   transform: none;
 }
 
-/* ================= FOOTER ================= */
+/* ================= CTA BANDS & DARK PANELS ================= */
+.cta-band {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+  background:
+    radial-gradient(520px 300px at 12% 0%, rgba(255,255,255,.14), transparent 60%),
+    linear-gradient(130deg, var(--blue-deep) 0%, var(--blue) 55%, #35B5FF 120%);
+  padding: 64px 30px;
+  box-shadow: 0 30px 70px rgba(14,111,232,.35);
+}
+
+.cta-band h2,
+.promo-copy h2,
+.q-head h2,
+.card-bezel.dark h2,
+.card-bezel h2.text-white {
+  color: #FFFFFF !important;
+}
+
+.cta-band p {
+  color: rgba(255,255,255,.9) !important;
+}
 footer {
   position: relative;
   color: #BDD8F6;
